@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Book Club Wrapped | Bronte, Nina, Phouvana & Maja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            bronte: '#F9A8D4',   // Pastel Pink
+            nina: '#94C9A9',     // Sage Green
+            phouvana: '#C4B5FD', // Pastel Purple
+            maja: '#FDE68A',     // Pastel Buttercream / Warm Apricot
+            darkbg: '#09090B',
+            cardbg: '#141419',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #050508;
+      color: #FAFAFA;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Animated Aurora Mesh Backgrounds per Slide */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      transition: background 0.8s ease;
+      pointer-events: none;
+    }
+
+    /* Slide Transition */
+    .slide-enter {
+      animation: slideInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 5s ease-in-out 1.5s infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].wrapped-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].wrapped-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF4FD8, #C084FC);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px rgba(255, 79, 216, 0.65);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].wrapped-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+      cursor: grabbing;
+    }
+
+    input[type="range"].wrapped-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF4FD8, #C084FC);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px rgba(255, 79, 216, 0.65);
+      cursor: grab;
+    }
+
+    /* Custom Scrollbar inside card */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 select-none">
+
+  <!-- Ambient Dynamic Background -->
+  <div id="mesh-bg" class="mesh-bg"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Story Container (Mobile-first Story Frame) -->
+  <main id="app-shell" class="relative z-10 w-full max-w-[460px] h-[100dvh] sm:h-[840px] sm:max-h-[92vh] bg-[#0D0D12]/90 backdrop-blur-2xl sm:rounded-[34px] sm:border sm:border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+
+    <!-- Top Progress Bars & Header -->
+    <header class="relative z-30 pt-3.5 px-4 pb-2 flex flex-col gap-2.5 bg-gradient-to-b from-black/60 to-transparent">
+      <!-- Segmented Story Bars -->
+      <div id="progress-container" class="grid grid-cols-15 gap-1 w-full" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Brand & Slide Counter -->
+      <div class="flex items-center justify-between text-xs text-white/70 font-medium px-0.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-gradient-to-r from-[#FF4FD8] to-[#C084FC] animate-pulse"></span>
+          <span class="tracking-wider uppercase font-bold text-[11px] text-white/85">Book Club Wrapped ’26</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="score-pill" class="hidden px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-[#86EFAC] border border-[#86EFAC]/30">
+            Pts: <span id="live-score">0</span>
+          </span>
+          <span id="slide-indicator" class="text-[11px] font-mono text-white/50">1 / 15</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Invisible Edge Tap Zones (Desktop & Mobile Quick Tap) -->
+    <div id="tap-zone-prev" aria-label="Previous slide" class="fixed sm:absolute top-16 bottom-20 left-0 w-10 z-20 cursor-pointer"></div>
+    <div id="tap-zone-next" aria-label="Next slide" class="fixed sm:absolute top-16 bottom-20 right-0 w-10 z-20 cursor-pointer"></div>
+
+    <!-- Dynamic Slide Viewport -->
+    <section id="slide-viewport" class="relative z-20 flex-1 overflow-y-auto custom-scroll px-5 py-2 flex flex-col justify-between">
+      <!-- Slide content injected dynamically -->
+    </section>
+
+    <!-- Bottom Navigation Footer -->
+    <footer class="relative z-30 px-5 py-3.5 bg-gradient-to-t from-black/80 via-black/50 to-transparent flex items-center justify-between gap-3 border-t border-white/5">
+      <button id="btn-prev" type="button" class="interactive-btn px-4 py-2.5 rounded-2xl bg-white/8 hover:bg-white/15 active:scale-95 text-white/85 text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+
+      <div id="footer-hint" class="text-[11px] text-white/45 text-center font-medium">
+        Tap sides or use buttons
+      </div>
+
+      <button id="btn-next" type="button" class="interactive-btn px-5 py-2.5 rounded-2xl bg-white text-black hover:bg-white/90 active:scale-95 text-sm font-extrabold transition flex items-center gap-1.5 shadow-[0_0_20px_rgba(255,255,255,0.25)]">
+        <span id="btn-next-label">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification (Replaces any alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-white text-black font-bold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Copied!
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE BOOK CLUB DATASET (EXACT FROM SPREADSHEET)
+    // =========================================================================
+    const MEMBERS = {
+      Bronte: {
+        name: 'Bronte',
+        color: '#F9A8D4',
+        bgSoft: 'rgba(249, 168, 212, 0.16)',
+        borderSoft: 'rgba(249, 168, 212, 0.48)',
+        textClass: 'text-[#F9A8D4]',
+        badgeBg: 'bg-[#F9A8D4]/20 border-[#F9A8D4]/50 text-[#FCE7F3]',
+        avgGiven: 3.02,
+        picksAvg: 3.33,
+        title: 'The Top Curator',
+        emoji: '👑',
+        desc: 'Highest-rated picks of the year (3.33 avg)! Brought us our #1 favorite Flowers for Algernon (5.0★) and Project Hail Mary.'
+      },
+      Nina: {
+        name: 'Nina',
+        color: '#94C9A9',
+        bgSoft: 'rgba(148, 201, 169, 0.16)',
+        borderSoft: 'rgba(148, 201, 169, 0.48)',
+        textClass: 'text-[#94C9A9]',
+        badgeBg: 'bg-[#94C9A9]/20 border-[#94C9A9]/50 text-[#DCFCE7]',
+        avgGiven: 3.15,
+        picksAvg: 3.13,
+        title: 'The Wildcard',
+        emoji: '⚡',
+        desc: 'Marched to her own beat—championed Parable of the Sower (3.5★) & Rebecca (3.5★) while delivering Never Let Me Go (4.13 avg).'
+      },
+      Phouvana: {
+        name: 'Phouvana',
+        color: '#C4B5FD',
+        bgSoft: 'rgba(196, 181, 253, 0.16)',
+        borderSoft: 'rgba(196, 181, 253, 0.48)',
+        textClass: 'text-[#C4B5FD]',
+        badgeBg: 'bg-[#C4B5FD]/20 border-[#C4B5FD]/50 text-[#EDE9FE]',
+        avgGiven: 2.92,
+        picksAvg: 2.65,
+        title: 'The Tough Critic',
+        emoji: '🧐',
+        desc: 'Hardest critic to impress (2.92 avg given), handed out the rare 1.0★ to Something Wicked, yet crowned Never Let Me Go at 4.5★.'
+      },
+      Maja: {
+        name: 'Maja',
+        color: '#FDE68A',
+        bgSoft: 'rgba(253, 230, 138, 0.16)',
+        borderSoft: 'rgba(253, 230, 138, 0.48)',
+        textClass: 'text-[#FDE68A]',
+        badgeBg: 'bg-[#FDE68A]/20 border-[#FDE68A]/50 text-[#FEF3C7]',
+        avgGiven: 3.27,
+        picksAvg: 3.29,
+        title: 'The Hype Woman',
+        emoji: '✨',
+        desc: 'Most generous rater (3.27 avg given) and gave the club’s only 5.0★ outside of Flowers for Algernon—for her own pick, I Who Have Never Known Men.'
+      },
+      GROUP: {
+        name: 'GROUP',
+        color: '#BAE6FD',
+        bgSoft: 'rgba(186, 230, 253, 0.16)',
+        borderSoft: 'rgba(186, 230, 253, 0.48)',
+        textClass: 'text-[#BAE6FD]',
+        badgeBg: 'bg-[#BAE6FD]/20 border-[#BAE6FD]/50 text-[#E0F2FE]'
+      }
+    };
+
+    const BOOKS = [
+      { id: 1, title: "Carrie", chosenBy: "Maja", month: "Jan", genre: "Horror", length: 272, year: 1974, ratings: { Bronte: 3, Nina: 3, Phouvana: 2.5, Maja: 3.5 }, avg: 3.00 },
+      { id: 2, title: "Flowers for Algernon", chosenBy: "Bronte", month: "Feb", genre: "Sci-Fi", length: 311, year: 1966, ratings: { Bronte: 5, Nina: 5, Phouvana: 4, Maja: 4 }, avg: 4.50 },
+      { id: 3, title: "Parable of the Sower", chosenBy: "Nina", month: "Mar", genre: "Dystopia", length: 320, year: 1993, ratings: { Bronte: 1.5, Nina: 3.5, Phouvana: 2.5, Maja: 3 }, avg: 2.625 },
+      { id: 4, title: "Turtles All the Way Down", chosenBy: "Phouvana", month: "Mar", genre: "Young Adult", length: 304, year: 2017, ratings: { Bronte: 3.5, Nina: 3, Phouvana: 3, Maja: 3.5 }, avg: 3.25 },
+      { id: 5, title: "The Island of Sea Women", chosenBy: "Maja", month: "April", genre: "Historical Fiction", length: 384, year: 2019, ratings: { Bronte: 2.5, Nina: 3, Phouvana: 3.5, Maja: 3 }, avg: 3.00 },
+      { id: 6, title: "Project Hail Mary", chosenBy: "Bronte", month: "May", genre: "Sci-Fi", length: 476, year: 2021, ratings: { Bronte: 4, Nina: 3, Phouvana: 4, Maja: 4 }, avg: 3.75 },
+      { id: 7, title: "Never Let Me Go", chosenBy: "Nina", month: "Jun", genre: "Sci-Fi", length: 288, year: 2005, ratings: { Bronte: 4, Nina: 4, Phouvana: 4.5, Maja: 4 }, avg: 4.125 },
+      { id: 8, title: "Normal People", chosenBy: "Phouvana", month: "Jul", genre: "Romance", length: 266, year: 2018, ratings: { Bronte: 2.5, Nina: 2.5, Phouvana: 2, Maja: 2 }, avg: 2.25 },
+      { id: 9, title: "I Who Have Never Known Men", chosenBy: "Maja", month: "Aug", genre: "Dystopia", length: 208, year: 1995, ratings: { Bronte: 4, Nina: 4, Phouvana: 2.5, Maja: 5 }, avg: 3.875 },
+      { id: 10, title: "Something Wicked This Way Comes", chosenBy: "Bronte", month: "Sept", genre: "Horror", length: 317, year: 1962, ratings: { Bronte: 2, Nina: 2, Phouvana: 1, Maja: 2 }, avg: 1.75 },
+      { id: 11, title: "Rebecca", chosenBy: "Nina", month: "Nov", genre: "Thriller", length: 410, year: 1938, ratings: { Bronte: 2, Nina: 3.5, Phouvana: 2.5, Maja: 2.5 }, avg: 2.625 },
+      { id: 12, title: "Strange Pictures", chosenBy: "Phouvana", month: "Nov", genre: "Thriller", length: 240, year: 2022, ratings: { Bronte: 2.25, Nina: 1.5, Phouvana: 3, Maja: 3 }, avg: 2.4375 },
+      { id: 13, title: "The Most Wonderful Crime of the Year", chosenBy: "GROUP", month: "Dec", genre: "Romance", length: 304, year: 2024, ratings: { Bronte: 3, Nina: 3, Phouvana: 3, Maja: 3 }, avg: 3.00 }
+    ];
+
+    // =========================================================================
+    // 1B. MOVIE NIGHT DATASET (EXACT FROM MOVIE SPREADSHEET)
+    // =========================================================================
+    const MOVIES = [
+      { id: 1, title: "Twilight", theme: "So bad it's good (camp)", length: 122, chosenBy: "Nina", month: "March", ratings: null, avg: null, note: "Unrated — pure camp vibes only 🧛‍♂️✨" },
+      { id: 2, title: "Decision to Leave", theme: "Thriller", length: 139, chosenBy: "Phouvana", month: "April", ratings: { Bronte: 3, Maja: 3, Nina: 3.5, Phouvana: 3.5 }, avg: 3.25 },
+      { id: 3, title: "My Old Ass", theme: "Coming of age", length: 89, chosenBy: "Bronte", month: "May", ratings: { Bronte: 4, Maja: 3.5, Nina: 4, Phouvana: 4 }, avg: 3.875, posterKey: "my-old-ass" },
+      { id: 4, title: "Catch Me If You Can", theme: "Biopic", length: 141, chosenBy: "Maja", month: "June", ratings: { Bronte: 4, Maja: 4, Nina: 4, Phouvana: 3.5 }, avg: 3.875, posterKey: "catch-me" },
+      { id: 5, title: "Philadelphia", theme: "Tear Jerker", length: 125, chosenBy: "Nina", month: "July", ratings: { Bronte: 2.75, Maja: 3, Nina: 4, Phouvana: 3 }, avg: 3.1875 },
+      { id: 6, title: "About Time", theme: "Time Loop", length: 123, chosenBy: "Phouvana", month: "August", ratings: { Bronte: 4, Maja: 4, Nina: 3.5, Phouvana: 3 }, avg: 3.625 },
+      { id: 7, title: "Hamilton", theme: "Personal Fav", length: 160, chosenBy: "Bronte", month: "August", ratings: { Bronte: 5, Maja: 3, Nina: 3, Phouvana: 3.5 }, avg: 3.625 },
+      { id: 8, title: "Pride and Prejudice", theme: "Book to Movie Adaptation", length: 129, chosenBy: "Maja", month: "September", ratings: { Bronte: 4, Maja: 5, Nina: 4, Phouvana: 4 }, avg: 4.25, posterKey: "pride" },
+      { id: 9, title: "Eternal Sunshine of the Spotless Mind", theme: "Sci-Fi", length: 108, chosenBy: "Nina", month: "October", ratings: { Bronte: 3.75, Maja: 4, Nina: 4, Phouvana: 3 }, avg: 3.6875 },
+      { id: 10, title: "Elf", theme: "Holiday", length: 97, chosenBy: "GROUP", month: "December", ratings: { Bronte: 3.5, Maja: 3, Nina: 4, Phouvana: 2.5 }, avg: 3.25 }
+    ];
+
+    // Custom Illustrated Cinema Posters (Crisp SVG artwork that never breaks)
+    function renderCustomMoviePoster(posterKey) {
+      if (posterKey === "pride") {
+        // Regency Mist, Pemberley Silhouette & Golden Dawn
+        return `
+          <svg viewBox="0 0 200 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="prideSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="50%" stop-color="#475569"/>
+                <stop offset="85%" stop-color="#FDE68A"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <radialGradient id="prideSun" cx="50%" cy="72%" r="38%">
+                <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="300" fill="url(#prideSky)"/>
+            <circle cx="100" cy="212" r="75" fill="url(#prideSun)"/>
+            <!-- Rolling Derbyshire Hills -->
+            <path d="M0 225 Q60 198 125 218 T200 212 L200 300 L0 300 Z" fill="#1E293B" opacity="0.55"/>
+            <path d="M0 245 Q90 222 200 242 L200 300 L0 300 Z" fill="#0F172A"/>
+            <!-- Regency Estate Silhouette -->
+            <g fill="#0F172A" opacity="0.85">
+              <rect x="68" y="196" width="64" height="22"/>
+              <polygon points="64,196 100,180 136,196"/>
+              <rect x="76" y="202" width="6" height="8" fill="#FDE68A" opacity="0.7"/>
+              <rect x="97" y="202" width="6" height="8" fill="#FDE68A" opacity="0.7"/>
+              <rect x="118" y="202" width="6" height="8" fill="#FDE68A" opacity="0.7"/>
+            </g>
+            <!-- Delicate Botanical Frame -->
+            <rect x="10" y="10" width="180" height="280" rx="8" fill="none" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.2"/>
+            <text x="100" y="56" text-anchor="middle" fill="#FEF3C7" font-family="Georgia, serif" font-size="11" letter-spacing="3">JANE AUSTEN'S</text>
+            <text x="100" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="bold" font-size="21" letter-spacing="1">PRIDE &amp;</text>
+            <text x="100" y="108" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-weight="bold" font-size="20" letter-spacing="1">PREJUDICE</text>
+            <line x1="58" y1="120" x2="142" y2="120" stroke="#FDE68A" stroke-opacity="0.6" stroke-width="1"/>
+            <text x="100" y="274" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="2.5">2005 • JOE WRIGHT</text>
+          </svg>
+        `;
+      }
+
+      if (posterKey === "my-old-ass") {
+        // Psychedelic Muskoka Sunset, Lake Dock & Retro Mushroom Sparkles
+        return `
+          <svg viewBox="0 0 200 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="moaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F9A8D4"/>
+                <stop offset="48%" stop-color="#C084FC"/>
+                <stop offset="100%" stop-color="#311042"/>
+              </linearGradient>
+              <linearGradient id="moaLake" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#1E1B4B"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="300" fill="url(#moaGrad)"/>
+            <!-- Glowing Sun & Psychedelic Rings -->
+            <circle cx="100" cy="165" r="54" fill="none" stroke="#FEF08A" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="165" r="36" fill="#FDE68A" opacity="0.9"/>
+            <!-- Lake Reflection -->
+            <rect x="0" y="185" width="200" height="115" fill="url(#moaLake)"/>
+            <ellipse cx="100" cy="215" rx="45" ry="6" fill="#FDE68A" opacity="0.45"/>
+            <ellipse cx="100" cy="232" rx="30" ry="4" fill="#F9A8D4" opacity="0.4"/>
+            <!-- Wooden Dock Silhouette -->
+            <polygon points="86,300 94,205 106,205 114,300" fill="#1E1B4B"/>
+            <!-- Sparkles -->
+            <path d="M42 128 L45 136 L53 139 L45 142 L42 150 L39 142 L31 139 L39 136 Z" fill="#FEF08A"/>
+            <path d="M158 112 L160 118 L166 120 L160 122 L158 128 L156 122 L150 120 L156 118 Z" fill="#FFFFFF"/>
+            <!-- Bold Indie Typography -->
+            <text x="100" y="54" text-anchor="middle" fill="#1E1B4B" font-family="Syne, Inter, sans-serif" font-weight="900" font-size="25" letter-spacing="-0.5">MY OLD</text>
+            <text x="100" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Syne, Inter, sans-serif" font-weight="900" font-size="30" letter-spacing="1">ASS</text>
+            <text x="100" y="102" text-anchor="middle" fill="#FEF08A" font-family="Inter, sans-serif" font-size="8" font-weight="800" letter-spacing="2">18 MEETS 39</text>
+            <text x="100" y="280" text-anchor="middle" fill="#F9A8D4" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2">2024 • MEGAN PARK</text>
+          </svg>
+        `;
+      }
+
+      // Catch Me If You Can: 1960s Saul Bass Mod Aviation Stripes & Jet Silhouette
+      return `
+        <svg viewBox="0 0 200 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cmiycBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7"/>
+              <stop offset="65%" stop-color="#0369A1"/>
+              <stop offset="100%" stop-color="#0C4A6E"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="300" fill="url(#cmiycBg)"/>
+          <!-- 1960s Mod Geometric Stripes -->
+          <polygon points="0,145 200,95 200,130 0,180" fill="#FACC15" opacity="0.92"/>
+          <polygon points="0,180 200,130 200,152 0,202" fill="#FFFFFF" opacity="0.9"/>
+          <polygon points="0,202 200,152 200,168 0,218" fill="#FB7185" opacity="0.9"/>
+          <!-- Retro Jetliner Silhouette -->
+          <g transform="translate(132, 118) rotate(-15)">
+            <path d="M-28 0 L12 -4 L26 0 L12 4 Z" fill="#0F172A"/>
+            <polygon points="-4,-2 -14,-16 -6,-16 4,-2" fill="#0F172A"/>
+            <polygon points="-4,2 -14,16 -6,16 4,2" fill="#0F172A"/>
+            <polygon points="-24,0 -30,-9 -25,-9 -20,0" fill="#0F172A"/>
+          </g>
+          <!-- Running Con-Man Silhouette -->
+          <g transform="translate(56, 204)" fill="#0F172A">
+            <circle cx="8" cy="-18" r="5"/>
+            <path d="M4 -12 L14 -10 L18 4 L12 5 L9 -4 L4 6 L-3 16 L-7 14 L0 2 Z"/>
+            <rect x="15" y="-2" width="11" height="8" rx="1.5" transform="rotate(12 15 -2)"/>
+          </g>
+          <!-- Typography -->
+          <text x="100" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Syne, Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1">CATCH ME</text>
+          <text x="100" y="70" text-anchor="middle" fill="#FACC15" font-family="Syne, Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1">IF YOU CAN</text>
+          <text x="100" y="88" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2">PAN AM • FBI • 1963</text>
+          <text x="100" y="280" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="2">2002 • SPIELBERG</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. CONFIGURATION, QUIZ PROMPTS & STATE
+    // =========================================================================
+    const TOTAL_SLIDES = 15;
+
+    const SLIDE_MESHES = [
+      'radial-gradient(circle at 20% 20%, rgba(249,168,212,0.22), transparent 55%), radial-gradient(circle at 80% 80%, rgba(196,181,253,0.22), transparent 55%)',
+      'radial-gradient(circle at 75% 25%, rgba(148,201,169,0.22), transparent 55%), radial-gradient(circle at 20% 80%, rgba(196,181,253,0.18), transparent 55%)',
+      'radial-gradient(circle at 30% 20%, rgba(255,79,216,0.22), transparent 55%), radial-gradient(circle at 80% 75%, rgba(253,230,138,0.18), transparent 55%)',
+      'radial-gradient(circle at 50% 15%, rgba(250,204,21,0.22), transparent 60%), radial-gradient(circle at 20% 85%, rgba(192,132,252,0.18), transparent 55%)',
+      'radial-gradient(circle at 25% 30%, rgba(192,132,252,0.24), transparent 55%), radial-gradient(circle at 80% 70%, rgba(56,189,248,0.18), transparent 55%)',
+      'radial-gradient(circle at 75% 20%, rgba(253,230,138,0.22), transparent 55%), radial-gradient(circle at 25% 80%, rgba(249,168,212,0.18), transparent 55%)',
+      'radial-gradient(circle at 20% 25%, rgba(249,168,212,0.22), transparent 55%), radial-gradient(circle at 80% 75%, rgba(148,201,169,0.2), transparent 55%)',
+      'radial-gradient(circle at 80% 25%, rgba(196,181,253,0.22), transparent 55%), radial-gradient(circle at 20% 75%, rgba(253,230,138,0.18), transparent 55%)',
+      'radial-gradient(circle at 30% 20%, rgba(254,215,170,0.22), transparent 55%), radial-gradient(circle at 75% 80%, rgba(148,201,169,0.2), transparent 55%)',
+      'radial-gradient(circle at 25% 25%, rgba(249,168,212,0.24), transparent 55%), radial-gradient(circle at 75% 75%, rgba(253,230,138,0.22), transparent 55%)',
+      'radial-gradient(circle at 75% 20%, rgba(56,189,248,0.22), transparent 55%), radial-gradient(circle at 25% 80%, rgba(249,168,212,0.18), transparent 55%)',
+      'radial-gradient(circle at 30% 20%, rgba(253,230,138,0.24), transparent 55%), radial-gradient(circle at 80% 80%, rgba(196,181,253,0.2), transparent 55%)',
+      'radial-gradient(circle at 70% 25%, rgba(196,181,253,0.24), transparent 55%), radial-gradient(circle at 25% 75%, rgba(249,168,212,0.2), transparent 55%)',
+      'radial-gradient(circle at 25% 20%, rgba(253,230,138,0.24), transparent 55%), radial-gradient(circle at 75% 80%, rgba(249,168,212,0.22), transparent 55%)',
+      'radial-gradient(circle at 30% 20%, rgba(148,201,169,0.24), transparent 55%), radial-gradient(circle at 75% 80%, rgba(196,181,253,0.2), transparent 55%)'
+    ];
+
+    const GENRE_STATS = [
+      { genre: 'Sci-Fi', count: 3, avg: 4.125, color: '#C084FC', books: ['Flowers for Algernon', 'Project Hail Mary', 'Never Let Me Go'] },
+      { genre: 'Dystopia', count: 2, avg: 3.25, color: '#FDE68A', books: ['Parable of the Sower', 'I Who Have Never Known Men'] },
+      { genre: 'Romance', count: 2, avg: 2.625, color: '#F9A8D4', books: ['Normal People', 'The Most Wonderful Crime of the Year'] },
+      { genre: 'Thriller', count: 2, avg: 2.53125, color: '#38BDF8', books: ['Rebecca', 'Strange Pictures'] },
+      { genre: 'Horror', count: 2, avg: 2.375, color: '#FB7185', books: ['Carrie', 'Something Wicked This Way Comes'] },
+      { genre: 'Young Adult', count: 1, avg: 3.25, color: '#94C9A9', books: ['Turtles All the Way Down'] },
+      { genre: 'Historical Fiction', count: 1, avg: 3.00, color: '#FDBA74', books: ['The Island of Sea Women'] }
+    ];
+
+    const RATING_QUIZ_BOOKS = [
+      { bookId: 2, prompt: 'Our highest-rated classic from 1966—did we love it?' },
+      { bookId: 9, prompt: 'Maja gave this dystopian read a 5.0★, while Phouvana gave 2.5★.' },
+      { bookId: 8, prompt: 'A modern romance favorite outside the club—how did it fare here?' }
+    ];
+
+    const MATCH_QUIZ_BOOKS = [
+      { bookId: 6, clue: 'May • 476-page Sci-Fi space survival marathon' },
+      { bookId: 7, clue: 'Jun • Heartbreaking 2005 Sci-Fi boarding school story' },
+      { bookId: 9, clue: 'Aug • 1995 Dystopian mystery with a 2.5★ rating gap' },
+      { bookId: 12, clue: 'Nov • 2022 Japanese sketch & drawing mystery Thriller' }
+    ];
+
+    const state = {
+      currentSlide: 0,
+      points: 0,
+      quiz1Index: 0,
+      quiz1CurrentSlider: 3.0,
+      quiz1Answers: {},
+      quiz2Answers: {},
+      selectedGenre: 'Sci-Fi',
+      readingAgeMode: 'top',
+      selectedPair: ['Bronte', 'Maja'],
+      homeFieldTab: 'books',
+      expandedMovieId: null,
+      shelfFilter: 'ALL',
+      expandedBookId: null
+    };
+
+    // =========================================================================
+    // 3. HELPER & ANALYTICS FUNCTIONS
+    // =========================================================================
+    function getBookById(id) {
+      return BOOKS.find(b => b.id === id);
+    }
+
+    function renderMemberChip(name, size = 'sm') {
+      const m = MEMBERS[name] || MEMBERS.GROUP;
+      const pad = size === 'xs' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs';
+      return `<span class="inline-flex items-center font-bold rounded-full border ${pad}" style="background:${m.bgSoft}; border-color:${m.borderSoft}; color:${m.color}">${m.name}</span>`;
+    }
+
+    function getReadingAgePersona(age) {
+      if (age >= 40) return { emoji: '🕰️', label: 'Vintage Soul' };
+      if (age >= 33) return { emoji: '📻', label: 'Retro Classicist' };
+      if (age >= 29) return { emoji: '📼', label: '90s Nostalgic' };
+      if (age >= 27) return { emoji: '💿', label: 'Y2K Eclectic' };
+      return { emoji: '📱', label: '2000s Modernist' };
+    }
+
+    function computeReadingAges(mode = 'top') {
+      const names = ['Bronte', 'Nina', 'Phouvana', 'Maja'];
+      return names.map(name => {
+        const favBooks = BOOKS.filter(b => b.ratings[name] >= 3.5).sort((a, b) => b.ratings[name] - a.ratings[name]);
+        let weightedYearSum = 0;
+        let totalWeight = 0;
+
+        if (mode === 'top' && favBooks.length > 0) {
+          favBooks.forEach(b => {
+            const w = b.ratings[name];
+            weightedYearSum += b.year * w;
+            totalWeight += w;
+          });
+        } else {
+          BOOKS.forEach(b => {
+            const r = b.ratings[name];
+            const w = r * r;
+            weightedYearSum += b.year * w;
+            totalWeight += w;
+          });
+        }
+
+        const avgYear = Math.round(weightedYearSum / totalWeight);
+        const readingAge = Math.max(1, 2026 - avgYear);
+        return {
+          name,
+          avgYear,
+          readingAge,
+          favBooks,
+          persona: getReadingAgePersona(readingAge)
+        };
+      }).sort((a, b) => b.readingAge - a.readingAge);
+    }
+
+    function computePairStats(m1, m2) {
+      const v1Arr = BOOKS.map(b => b.ratings[m1]);
+      const v2Arr = BOOKS.map(b => b.ratings[m2]);
+      const n = BOOKS.length;
+
+      const mean1 = v1Arr.reduce((s, x) => s + x, 0) / n;
+      const mean2 = v2Arr.reduce((s, x) => s + x, 0) / n;
+
+      let num = 0, den1 = 0, den2 = 0, absDiffSum = 0, closeCount = 0;
+      let topAgreement = { diff: 99, book: BOOKS[0], v1: 0, v2: 0 };
+      let biggestClash = { diff: -1, book: BOOKS[0], v1: 0, v2: 0 };
+
+      BOOKS.forEach(b => {
+        const x = b.ratings[m1];
+        const y = b.ratings[m2];
+        const dx = x - mean1;
+        const dy = y - mean2;
+        num += dx * dy;
+        den1 += dx * dx;
+        den2 += dy * dy;
+
+        const diff = Math.abs(x - y);
+        absDiffSum += diff;
+        if (diff <= 0.5) closeCount++;
+
+        if (diff < topAgreement.diff || (diff === topAgreement.diff && (x + y) > (topAgreement.v1 + topAgreement.v2))) {
+          topAgreement = { diff, book: b, v1: x, v2: y };
+        }
+        if (diff > biggestClash.diff) {
+          biggestClash = { diff, book: b, v1: x, v2: y };
+        }
+      });
+
+      const r = (den1 && den2) ? num / Math.sqrt(den1 * den2) : 0;
+      const mad = absDiffSum / n;
+      const trendScore = ((r + 1) / 2) * 55;
+      const proxScore = Math.max(0, 1 - mad / 3) * 45;
+      const matchPct = Math.round(trendScore + proxScore);
+
+      return { m1, m2, r, mad, closeCount, matchPct, topAgreement, biggestClash };
+    }
+
+    function getAllPairsRanked() {
+      const names = ['Bronte', 'Nina', 'Phouvana', 'Maja'];
+      const pairs = [];
+      for (let i = 0; i < names.length; i++) {
+        for (let j = i + 1; j < names.length; j++) {
+          pairs.push(computePairStats(names[i], names[j]));
+        }
+      }
+      return pairs.sort((a, b) => b.matchPct - a.matchPct);
+    }
+
+    function addPoints(pts) {
+      state.points += pts;
+      const pill = document.getElementById('score-pill');
+      const scoreEl = document.getElementById('live-score');
+      if (pill && scoreEl) {
+        pill.classList.remove('hidden');
+        scoreEl.textContent = state.points;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function animateNumbers() {
+      document.querySelectorAll('[data-count-to]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-count-to'), 10);
+        const duration = 800;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased).toLocaleString();
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#F9A8D4', '#94C9A9', '#C4B5FD', '#FDE68A', '#38BDF8'];
+      const pieces = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 95) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================================
+    // 4. SLIDE RENDERERS (SLIDES 0 TO 13)
+    // =========================================================================
+    function renderSlide0() {
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-2 text-center">
+          <div class="pt-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-widest text-[#F9A8D4]">
+              2026 Year in Review
+            </span>
+          </div>
+
+          <div class="my-auto space-y-5 px-2">
+            <div class="text-6xl animate-float inline-block">📚✨</div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight bg-gradient-to-br from-white via-[#FCE7F3] to-[#C4B5FD] bg-clip-text text-transparent">
+              Book Club<br/>Wrapped ’26
+            </h1>
+            <p class="text-sm text-white/70 max-w-xs mx-auto leading-relaxed">
+              13 books, 22 meetings, 4,100 pages, 10 movie nights, and plenty of strong opinions.
+            </p>
+
+            <!-- Member Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+              ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(m => renderMemberChip(m, 'sm')).join('')}
+            </div>
+          </div>
+
+          <div class="pb-1">
+            <p class="text-xs text-white/45">Tap <strong class="text-white/80">Begin</strong> below to start your story</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide1() {
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#86EFAC] mb-1">Chapter 01 • By The Numbers</p>
+            <h2 class="font-display text-3xl font-extrabold leading-tight">We showed up &amp; turned pages.</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 my-auto py-2">
+            <!-- Books Read -->
+            <div class="p-4 rounded-3xl bg-white/[0.06] border border-white/10 flex flex-col justify-between">
+              <span class="text-2xl mb-2">📖</span>
+              <div>
+                <div class="font-display text-4xl font-extrabold text-[#C084FC]" data-count-to="13">0</div>
+                <div class="text-xs font-semibold text-white/75 mt-0.5">Books Finished</div>
+                <div class="text-[11px] text-white/45 mt-1">12 picks + 1 group read</div>
+              </div>
+            </div>
+
+            <!-- Meetings Held -->
+            <div class="p-4 rounded-3xl bg-white/[0.06] border border-white/10 flex flex-col justify-between">
+              <span class="text-2xl mb-2">🗓️</span>
+              <div>
+                <div class="font-display text-4xl font-extrabold text-[#FF4FD8]" data-count-to="22">0</div>
+                <div class="text-xs font-semibold text-white/75 mt-0.5">Meetings Held</div>
+                <div class="text-[11px] text-white/45 mt-1">~1.7 chats per book!</div>
+              </div>
+            </div>
+
+            <!-- Total Pages -->
+            <div class="col-span-2 p-4 rounded-3xl bg-gradient-to-br from-[#86EFAC]/15 via-white/[0.06] to-[#C084FC]/15 border border-[#86EFAC]/30 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#86EFAC]">Total Page Count</div>
+                <div class="font-display text-4xl font-extrabold text-white mt-0.5" data-count-to="4100">0</div>
+                <div class="text-xs text-white/70 mt-1">That’s <strong class="text-white">~186 pages</strong> discussed per meeting!</div>
+              </div>
+              <div class="text-4xl bg-black/30 p-3.5 rounded-2xl border border-white/10">🏔️</div>
+            </div>
+
+            <!-- Time Span -->
+            <div class="col-span-2 p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-[#FED7AA]">86 Years of Literature</div>
+                <div class="text-xs text-white/75 mt-0.5">From <strong class="text-white">1938</strong> (<em>Rebecca</em>) to <strong class="text-white">2024</strong> (<em>Most Wonderful Crime</em>)</div>
+              </div>
+              <span class="text-2xl">⏳</span>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-white/50">Average book length: <strong class="text-white/80">315 pages</strong> • Group average rating: <strong class="text-white/80">3.09 ★</strong></p>
+        </div>
+      `;
+    }
+
+    function renderSlide2() {
+      const qIdx = state.quiz1Index;
+      const qData = RATING_QUIZ_BOOKS[qIdx];
+      const book = getBookById(qData.bookId);
+      const answered = state.quiz1Answers[qIdx];
+      const val = answered ? answered.guess : state.quiz1CurrentSlider;
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FF4FD8]">Interactive • Guess The Rating</p>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white/80">Round ${qIdx + 1} of ${RATING_QUIZ_BOOKS.length}</span>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold mt-1">How did the club score it?</h2>
+          </div>
+
+          <!-- Book Card -->
+          <div class="p-4 rounded-3xl bg-white/[0.07] border border-white/15 space-y-3 my-auto">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-bold uppercase tracking-wider text-white/70 mb-1.5">${book.month} • ${book.genre}</span>
+                <h3 class="font-display text-xl font-extrabold text-white leading-snug">${book.title}</h3>
+                <p class="text-xs text-white/60 mt-1">${qData.prompt}</p>
+              </div>
+              <span class="text-3xl">🎯</span>
+            </div>
+
+            <!-- Slider Display -->
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/10 text-center space-y-3">
+              <div class="text-[11px] uppercase tracking-wider text-white/50 font-semibold">
+                ${answered ? 'Your Locked-In Guess' : 'Slide to Guess Group Average'}
+              </div>
+              <div class="font-display text-4xl font-extrabold bg-gradient-to-r from-[#FF4FD8] to-[#FED7AA] bg-clip-text text-transparent" id="quiz1-val-display">
+                ${Number(val).toFixed(2)} ★
+              </div>
+
+              <input
+                type="range"
+                min="1"
+                max="5"
+                step="0.25"
+                value="${val}"
+                ${answered ? 'disabled' : ''}
+                oninput="updateQuiz1Slider(this.value)"
+                class="wrapped-slider"
+              />
+              <div class="flex justify-between text-[10px] font-mono text-white/40 px-1">
+                <span>1.00 ★</span>
+                <span>2.00</span>
+                <span>3.00</span>
+                <span>4.00</span>
+                <span>5.00 ★</span>
+              </div>
+            </div>
+
+            ${!answered ? `
+              <button onclick="submitQuiz1Guess()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF4FD8] to-[#C084FC] text-black font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
+                Lock In Guess 🔒
+              </button>
+            ` : `
+              <!-- Reveal Result -->
+              <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#86EFAC]/15 to-[#C084FC]/15 border border-[#86EFAC]/40 space-y-2.5 animate-fadeIn">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-[11px] uppercase font-bold text-[#86EFAC]">Actual Group Average</div>
+                    <div class="font-display text-2xl font-extrabold text-white">${book.avg.toFixed(2)} ★</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-block px-2.5 py-1 rounded-xl bg-black/40 text-xs font-extrabold text-[#FED7AA]">
+                      ${answered.diff <= 0.15 ? '🔥 Spot On! +100 pts' : answered.diff <= 0.5 ? '👏 Super Close! +60 pts' : '😅 Off by ' + answered.diff.toFixed(2) + ' (+20 pts)'}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Individual Member Breakdown -->
+                <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-white/10 text-center">
+                  ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(m => `
+                    <div class="bg-black/35 rounded-xl py-1.5 px-1">
+                      <div class="text-[10px] font-bold" style="color:${MEMBERS[m].color}">${m}</div>
+                      <div class="text-xs font-extrabold text-white mt-0.5">${book.ratings[m]}★</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- Round Switcher Pills -->
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <div class="flex gap-1.5">
+              ${RATING_QUIZ_BOOKS.map((_, i) => `
+                <button onclick="selectQuiz1Round(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${i === qIdx ? 'bg-white text-black' : state.quiz1Answers[i] ? 'bg-[#86EFAC]/20 text-[#86EFAC] border border-[#86EFAC]/40' : 'bg-white/10 text-white/60'}">
+                  Book ${i + 1} ${state.quiz1Answers[i] ? '✓' : ''}
+                </button>
+              `).join('')}
+            </div>
+
+            ${answered && qIdx < RATING_QUIZ_BOOKS.length - 1 ? `
+              <button onclick="selectQuiz1Round(${qIdx + 1})" class="px-3.5 py-1.5 rounded-xl bg-[#FF4FD8] text-black text-xs font-extrabold">
+                Next Book →
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide3() {
+      const top3 = [
+        { rank: '#1', medal: '🥇', book: getBookById(2), gradient: 'from-[#FACC15]/25 via-[#C084FC]/15 to-transparent border-[#FACC15]/50' },
+        { rank: '#2', medal: '🥈', book: getBookById(7), gradient: 'from-white/12 to-transparent border-white/20' },
+        { rank: '#3', medal: '🥉', book: getBookById(9), gradient: 'from-[#FED7AA]/15 to-transparent border-[#FED7AA]/30' }
+      ];
+      const bottomBook = getBookById(10);
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#FACC15]">Chapter 02 • The Podium</p>
+            <h2 class="font-display text-3xl font-extrabold leading-tight mt-0.5">Our Crown Jewels.</h2>
+          </div>
+
+          <div class="space-y-2.5 my-auto">
+            ${top3.map(item => `
+              <div class="p-3.5 rounded-2xl bg-gradient-to-r ${item.gradient} border flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="text-2xl shrink-0">${item.medal}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-extrabold text-sm sm:text-base text-white truncate">${item.book.title}</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      ${renderMemberChip(item.book.chosenBy, 'xs')}
+                      <span class="text-[11px] text-white/55">${item.book.genre}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-display text-xl font-extrabold text-white">${item.book.avg.toFixed(2)}</div>
+                  <div class="text-[10px] font-bold text-[#FACC15]">AVG ★</div>
+                </div>
+              </div>
+            `).join('')}
+
+            <!-- Honorable Dishonor -->
+            <div class="mt-3 p-3.5 rounded-2xl bg-rose-950/35 border border-rose-500/30 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">💀 "We Don't Talk About..." Award</div>
+                <div class="font-bold text-sm text-white truncate mt-0.5">${bottomBook.title}</div>
+                <div class="text-[11px] text-white/60 mt-0.5">Picked by <span class="text-[#F9A8D4] font-semibold">Bronte</span> • Phouvana gave it 1.0★</div>
+              </div>
+              <div class="text-right shrink-0 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-500/40">
+                <div class="font-display text-lg font-extrabold text-rose-300">${bottomBook.avg.toFixed(2)}★</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-white/50">Sci-Fi swept both the #1 and #2 spots this year!</p>
+        </div>
+      `;
+    }
+
+    function renderSlide4() {
+      const activeGenreObj = GENRE_STATS.find(g => g.genre === state.selectedGenre) || GENRE_STATS[0];
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Chapter 03 • Genre DNA</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Sci-Fi Reigned Supreme.</h2>
+            <p class="text-xs text-white/60 mt-0.5">Tap any genre bar below to inspect the books inside.</p>
+          </div>
+
+          <div class="space-y-2 my-auto py-1">
+            ${GENRE_STATS.map(g => {
+              const widthPct = Math.round((g.count / 3) * 100);
+              const isSelected = g.genre === state.selectedGenre;
+              return `
+                <button onclick="selectGenre('${g.genre}')" class="w-full text-left p-2.5 rounded-2xl transition border ${isSelected ? 'bg-white/12 border-white/35' : 'bg-white/[0.04] border-white/5 hover:bg-white/[0.08]'}">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="flex items-center gap-2 text-white">
+                      <span class="w-2.5 h-2.5 rounded-full" style="background:${g.color}"></span>
+                      ${g.genre}
+                    </span>
+                    <span class="text-white/75 font-mono text-[11px]">${g.count} ${g.count === 1 ? 'book' : 'books'} • <strong style="color:${g.color}">${g.avg.toFixed(2)}★</strong></span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-black/40 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-500" style="width:${widthPct}%; background:${g.color}"></div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Selected Genre Books Drawer -->
+          <div class="p-3 rounded-2xl bg-black/45 border border-white/10">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:${activeGenreObj.color}">
+              ${activeGenreObj.genre} Lineup (${activeGenreObj.avg.toFixed(2)}★ Avg)
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${activeGenreObj.books.map(b => `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-white/8 text-white/90 font-medium">${b}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide5() {
+      const totalAnswered = Object.keys(state.quiz2Answers).length;
+      const correctCount = MATCH_QUIZ_BOOKS.filter(q => {
+        const b = getBookById(q.bookId);
+        return state.quiz2Answers[q.bookId] === b.chosenBy;
+      }).length;
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FED7AA]">Interactive • Mini-Game 2</p>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white/80">${totalAnswered}/${MATCH_QUIZ_BOOKS.length} Matched</span>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold mt-0.5">Who Picked It?</h2>
+            <p class="text-xs text-white/60">Tap the member who put each book on our 2026 list.</p>
+          </div>
+
+          <div class="space-y-2.5 my-auto py-1">
+            ${MATCH_QUIZ_BOOKS.map(item => {
+              const book = getBookById(item.bookId);
+              const userChoice = state.quiz2Answers[book.id];
+              const isCorrect = userChoice === book.chosenBy;
+
+              return `
+                <div class="p-3 rounded-2xl bg-white/[0.06] border ${userChoice ? (isCorrect ? 'border-[#86EFAC]/50 bg-[#86EFAC]/10' : 'border-rose-400/50 bg-rose-500/10') : 'border-white/10'}">
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div>
+                      <div class="font-bold text-xs sm:text-sm text-white">${book.title}</div>
+                      <div class="text-[10px] text-white/50">${item.clue}</div>
+                    </div>
+                    ${userChoice ? `
+                      <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0 ${isCorrect ? 'bg-[#86EFAC]/20 text-[#86EFAC]' : 'bg-rose-500/20 text-rose-300'}">
+                        ${isCorrect ? '✓ +50' : '✗ ' + book.chosenBy}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(m => {
+                      const mem = MEMBERS[m];
+                      let btnStyle = 'bg-black/35 border-white/10 text-white/75 hover:bg-white/10';
+                      if (userChoice) {
+                        if (m === book.chosenBy) {
+                          btnStyle = 'font-extrabold text-black';
+                        } else if (m === userChoice && !isCorrect) {
+                          btnStyle = 'bg-rose-500/30 border-rose-400 text-rose-200 line-through';
+                        } else {
+                          btnStyle = 'bg-black/20 border-white/5 text-white/30';
+                        }
+                      }
+                      const inlineBg = (userChoice && m === book.chosenBy) ? `background:${mem.color}; border-color:${mem.color};` : '';
+
+                      return `
+                        <button
+                          type="button"
+                          ${userChoice ? 'disabled' : ''}
+                          onclick="answerMatchQuiz(${book.id}, '${m}')"
+                          style="${inlineBg}"
+                          class="py-1.5 rounded-xl border text-[11px] font-bold transition active:scale-95 ${btnStyle}">
+                          ${m}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${totalAnswered === MATCH_QUIZ_BOOKS.length ? `
+            <div class="p-2.5 rounded-2xl bg-gradient-to-r from-[#C084FC]/20 to-[#FF4FD8]/20 border border-white/20 text-center text-xs font-bold text-white">
+              🎉 You got <span class="text-[#86EFAC]">${correctCount} out of ${MATCH_QUIZ_BOOKS.length}</span> right!
+            </div>
+          ` : `
+            <p class="text-center text-[11px] text-white/45">Tap a name for each book to lock in your answer!</p>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSlide6() {
+      const leaderboard = [
+        { rank: 1, name: 'Bronte', avg: 3.33, picks: 'Flowers for Algernon (4.5), Project Hail Mary (3.75), Something Wicked (1.75)' },
+        { rank: 2, name: 'Maja', avg: 3.29, picks: 'I Who Have Never Known Men (3.88), Carrie (3.0), Island of Sea Women (3.0)' },
+        { rank: 3, name: 'Nina', avg: 3.13, picks: 'Never Let Me Go (4.13), Parable of the Sower (2.63), Rebecca (2.63)' },
+        { rank: 4, name: 'Phouvana', avg: 2.65, picks: 'Turtles All the Way Down (3.25), Strange Pictures (2.44), Normal People (2.25)' }
+      ];
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Chapter 04 • The Tastemakers</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Whose Picks Hit Hardest?</h2>
+            <p class="text-xs text-white/60 mt-0.5">Ranked by average group rating of each member's 3 picks.</p>
+          </div>
+
+          <div class="space-y-2.5 my-auto">
+            ${leaderboard.map(item => {
+              const m = MEMBERS[item.name];
+              const pct = (item.avg / 5) * 100;
+              return `
+                <div class="p-3.5 rounded-2xl bg-white/[0.06] border transition" style="border-color:${item.rank === 1 ? m.color : 'rgba(255,255,255,0.1)'}">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black text-black" style="background:${m.color}">
+                        ${item.rank}
+                      </span>
+                      <span class="font-display text-lg font-extrabold" style="color:${m.color}">${item.name}</span>
+                      ${item.rank === 1 ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#F9A8D4]/25 text-[#FCE7F3] border border-[#F9A8D4]/40">👑 Best Curator</span>' : ''}
+                    </div>
+                    <span class="font-display text-xl font-extrabold text-white">${item.avg.toFixed(2)}★</span>
+                  </div>
+
+                  <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden mb-2">
+                    <div class="h-full rounded-full" style="width:${pct}%; background:${m.color}"></div>
+                  </div>
+
+                  <p class="text-[11px] text-white/65 leading-snug">${item.picks}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="text-center text-xs text-white/50">Bronte edges out Maja by just <strong class="text-white">0.04 stars</strong> for the crown!</p>
+        </div>
+      `;
+    }
+
+    function renderSlide7() {
+      const order = ['Maja', 'Bronte', 'Nina', 'Phouvana'];
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#FF4FD8]">Chapter 05 • Reader Personas</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">The 4 Critic Archetypes.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 my-auto">
+            ${order.map(name => {
+              const m = MEMBERS[name];
+              return `
+                <div class="p-3.5 rounded-2xl border bg-white/[0.05] flex items-start gap-3" style="border-color:${m.borderSoft}; background: linear-gradient(135deg, ${m.bgSoft}, rgba(20,20,25,0.6))">
+                  <div class="text-2xl p-2.5 rounded-2xl bg-black/35 shrink-0">${m.emoji}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <span class="font-display font-extrabold text-base" style="color:${m.color}">${m.name}</span>
+                        <span class="text-xs font-bold text-white/90 ml-1.5">• ${m.title}</span>
+                      </div>
+                      <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-black/40 text-white shrink-0">
+                        ${m.avgGiven.toFixed(2)}★ avg
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-white/75 mt-1 leading-relaxed">${m.desc}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="text-center text-xs text-white/50">Spread between our softest &amp; toughest critic: <strong class="text-white">0.35 stars</strong>.</p>
+        </div>
+      `;
+    }
+
+    function renderSlide8ReadingAge() {
+      const ages = computeReadingAges(state.readingAgeMode);
+      const isTopMode = state.readingAgeMode === "top";
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FED7AA]">Chapter 06 • Literary Time Travel</p>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/70">Ref: 2026</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Your Reading Age.</h2>
+            <p class="text-xs text-white/60 mt-0.5">Calculated from the release years of books each member loved most.</p>
+          </div>
+
+          <!-- Interactive Calculation Toggle -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/45 border border-white/10 my-2">
+            <button onclick="setReadingAgeMode('top')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${isTopMode ? 'bg-white text-black shadow' : 'text-white/65 hover:text-white'}">
+              ⭐ Top Favorites (3.5★+)
+            </button>
+            <button onclick="setReadingAgeMode('weighted')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${!isTopMode ? 'bg-white text-black shadow' : 'text-white/65 hover:text-white'}">
+              ⚖️ All-Ratings Weighted
+            </button>
+          </div>
+
+          <!-- 4 Member Reading Age Cards -->
+          <div class="space-y-2 my-auto">
+            ${ages.map(item => {
+              const m = MEMBERS[item.name];
+              const topTwoTitles = item.favBooks.slice(0, 2).map(b => `${b.title} (${b.year})`).join(' • ');
+              return `
+                <div class="p-3 rounded-2xl border bg-white/[0.05] flex items-center justify-between gap-3" style="border-color:${m.borderSoft}; background: linear-gradient(135deg, ${m.bgSoft}, rgba(18,18,24,0.75))">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-extrabold text-sm sm:text-base" style="color:${m.color}">${item.name}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/40 text-white/85">
+                        ${item.persona.emoji} ${item.persona.label}
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-white/70 mt-1">
+                      Avg Favorite Era: <strong class="text-white">${item.avgYear}</strong>
+                      <span class="text-white/45">(${item.favBooks.length} favs ≥3.5★)</span>
+                    </div>
+                    <div class="text-[10px] text-white/55 truncate mt-0.5">
+                      ${topTwoTitles}
+                    </div>
+                  </div>
+
+                  <div class="text-center shrink-0 px-3 py-2 rounded-2xl bg-black/45 border border-white/10 min-w-[68px]">
+                    <div class="font-display text-2xl font-extrabold leading-none" style="color:${m.color}">${item.readingAge}</div>
+                    <div class="text-[9px] font-extrabold uppercase tracking-wider text-white/55 mt-1">YRS OLD</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="text-center text-[11px] text-white/50 pt-1">
+            ${isTopMode
+              ? 'Nina’s love for 1938’s Rebecca & 1966’s Algernon gives her the oldest soul!'
+              : 'Weighted by rating² across all 13 books from 1938 to 2024.'}
+          </p>
+        </div>
+      `;
+    }
+
+    function renderSlide9TasteTwins() {
+      const allPairs = getAllPairsRanked();
+      const topPair = allPairs[0]; // Bronte & Maja
+      const bottomPair = allPairs[allPairs.length - 1]; // Nina & Phouvana
+      const [m1, m2] = state.selectedPair;
+      const activeStats = computePairStats(m1, m2);
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Chapter 07 • Rating Compatibility</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Book Club Taste Twins.</h2>
+          </div>
+
+          <!-- #1 Soulmates Hero Banner -->
+          <div class="p-3.5 rounded-3xl bg-gradient-to-r from-[#F9A8D4]/20 via-[#C4B5FD]/15 to-[#FDE68A]/20 border border-[#F9A8D4]/45 my-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE68A]">👯‍♀️ #1 Most Similar Raters</div>
+                <div class="font-display text-lg sm:text-xl font-extrabold text-white mt-0.5">
+                  <span style="color:${MEMBERS[topPair.m1].color}">${topPair.m1}</span> &amp; <span style="color:${MEMBERS[topPair.m2].color}">${topPair.m2}</span>
+                </div>
+                <div class="text-[11px] text-white/75 mt-0.5">
+                  Agreed within 0.5★ on <strong>${topPair.closeCount}/13 books</strong> (avg gap: ${topPair.mad.toFixed(2)}★)
+                </div>
+              </div>
+              <div class="text-right shrink-0 bg-black/45 px-3 py-2 rounded-2xl border border-white/15">
+                <div class="font-display text-2xl font-extrabold text-[#94C9A9]">${topPair.matchPct}%</div>
+                <div class="text-[9px] font-mono text-white/60">r = ${topPair.r.toFixed(2)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Pair Selector Pills -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-wider font-bold text-white/50 px-0.5">
+              <span>Inspect Any Duo</span>
+              <span>Most Opposite: ${bottomPair.m1} &amp; ${bottomPair.m2} (${bottomPair.matchPct}%)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${allPairs.map(p => {
+                const isSelected = (p.m1 === m1 && p.m2 === m2) || (p.m1 === m2 && p.m2 === m1);
+                return `
+                  <button
+                    type="button"
+                    onclick="selectTastePair('${p.m1}', '${p.m2}')"
+                    class="py-1.5 px-2 rounded-xl border text-[10px] font-bold transition flex items-center justify-between ${isSelected ? 'bg-white text-black border-white shadow' : 'bg-white/[0.06] border-white/10 text-white/75 hover:bg-white/12'}">
+                    <span class="truncate">${p.m1.slice(0,3)}+${p.m2.slice(0,3)}</span>
+                    <span class="font-mono ${isSelected ? 'text-black font-extrabold' : 'text-white/50'}">${p.matchPct}%</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Selected Pair Breakdown Card -->
+          <div class="p-3 rounded-2xl bg-black/45 border border-white/12 space-y-2 mt-2">
+            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+              <div class="font-bold text-xs text-white">
+                <span style="color:${MEMBERS[m1].color}">${m1}</span> vs <span style="color:${MEMBERS[m2].color}">${m2}</span>
+              </div>
+              <div class="text-[11px] font-mono font-bold text-[#86EFAC]">
+                ${activeStats.matchPct}% Match • Avg Diff ${activeStats.mad.toFixed(2)}★
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2 rounded-xl bg-[#86EFAC]/10 border border-[#86EFAC]/25">
+                <div class="text-[9px] font-extrabold uppercase text-[#86EFAC]">🤝 Biggest Agreement</div>
+                <div class="font-bold text-white truncate mt-0.5">${activeStats.topAgreement.book.title}</div>
+                <div class="text-[10px] text-white/70 mt-0.5">
+                  ${m1}: <strong>${activeStats.topAgreement.v1}★</strong> • ${m2}: <strong>${activeStats.topAgreement.v2}★</strong>
+                </div>
+              </div>
+
+              <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-400/25">
+                <div class="text-[9px] font-extrabold uppercase text-rose-300">⚡ Biggest Clash</div>
+                <div class="font-bold text-white truncate mt-0.5">${activeStats.biggestClash.book.title}</div>
+                <div class="text-[10px] text-white/70 mt-0.5">
+                  ${m1}: <strong>${activeStats.biggestClash.v1}★</strong> • ${m2}: <strong>${activeStats.biggestClash.v2}★</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide10Superlatives() {
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#38BDF8]">Chapter 08 • Club Superlatives</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Spice &amp; Consensus Awards.</h2>
+          </div>
+
+          <div class="space-y-2.5 my-auto">
+            <!-- Most Polarizing -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#C4B5FD]/15 via-white/[0.05] to-[#FDE68A]/15 border border-[#FDE68A]/35">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE68A]">🌶️ Most Polarizing (2.5★ Gap!)</span>
+                <span class="text-xs font-bold text-white/70">3.88★ avg</span>
+              </div>
+              <div class="font-display text-base font-extrabold text-white mt-0.5">I Who Have Never Known Men</div>
+              <p class="text-[11px] text-white/75 mt-1">
+                <span class="text-[#FDE68A] font-bold">Maja</span> gave it a <strong>5.0★</strong> masterpiece rating while <span class="text-[#C4B5FD] font-bold">Phouvana</span> gave it <strong>2.5★</strong>.
+              </p>
+            </div>
+
+            <!-- Hive Mind Award -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#38BDF8]/15 to-white/[0.05] border border-[#38BDF8]/35">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">🧠 Hive Mind Award (Zero Variance)</span>
+                <span class="text-xs font-bold text-white/70">3.00★ unanimous</span>
+              </div>
+              <div class="font-display text-base font-extrabold text-white mt-0.5">The Most Wonderful Crime of the Year</div>
+              <p class="text-[11px] text-white/75 mt-1">
+                Our December group pick united all four brains: <strong>3.0★, 3.0★, 3.0★, 3.0★</strong> straight across the board!
+              </p>
+            </div>
+
+            <!-- Marathon & Time Traveler Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div class="text-[10px] font-extrabold uppercase text-[#C084FC]">🏋️ Marathon Read</div>
+                <div class="font-bold text-xs text-white mt-1">Project Hail Mary</div>
+                <div class="font-display text-xl font-extrabold text-[#C084FC] mt-0.5">476 pgs</div>
+                <div class="text-[10px] text-white/50 mt-0.5">2.3× longer than our shortest read!</div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                <div class="text-[10px] font-extrabold uppercase text-[#FF4FD8]">🕰️ Time Traveler</div>
+                <div class="font-bold text-xs text-white mt-1">Rebecca</div>
+                <div class="font-display text-xl font-extrabold text-[#FF4FD8] mt-0.5">1938</div>
+                <div class="text-[10px] text-white/50 mt-0.5">88 years old &amp; still bringing drama</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-white/50">Runner-up for spicy debate: <em>Parable of the Sower</em> (2.0★ gap).</p>
+        </div>
+      `;
+    }
+
+    function renderSlide11MoviesOverview() {
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FDE68A]">After Credits • Movie Nights</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FDE68A]/15 text-[#FDE68A] border border-[#FDE68A]/35">🎬 Bonus Reel</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">We Watched Together Too.</h2>
+            <p class="text-xs text-white/60 mt-0.5">Spoiler: we’re way easier film critics (<strong class="text-white">3.62★</strong>) than book critics (<strong class="text-white">3.09★</strong>)!</p>
+          </div>
+
+          <div class="space-y-2.5 my-auto py-1">
+            <!-- Top Stats Row -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+                <div class="font-display text-2xl font-extrabold text-[#F9A8D4]">10</div>
+                <div class="text-[10px] font-bold text-white/65 uppercase mt-0.5">Movies</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+                <div class="font-display text-2xl font-extrabold text-[#FDE68A]">1,233</div>
+                <div class="text-[10px] font-bold text-white/65 uppercase mt-0.5">Minutes</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+                <div class="font-display text-2xl font-extrabold text-[#94C9A9]">20.5h</div>
+                <div class="text-[10px] font-bold text-white/65 uppercase mt-0.5">Screen Time</div>
+              </div>
+            </div>
+
+            <!-- #1 Movie Winner -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#FDE68A]/20 via-[#F9A8D4]/15 to-transparent border border-[#FDE68A]/45 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE68A]">🏆 #1 Cinema Champion</div>
+                <div class="font-display text-base sm:text-lg font-extrabold text-white truncate mt-0.5">Pride and Prejudice</div>
+                <div class="flex items-center gap-2 mt-1">
+                  ${renderMemberChip('Maja', 'xs')}
+                  <span class="text-[11px] text-white/65">Maja gave 5.0★ • Everyone else 4.0★</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0 bg-black/40 px-3 py-1.5 rounded-xl border border-white/10">
+                <div class="font-display text-xl font-extrabold text-white">4.25</div>
+                <div class="text-[9px] font-bold text-[#FDE68A]">AVG ★</div>
+              </div>
+            </div>
+
+            <!-- Tied Runners-Up & Superlatives -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10">
+                <div class="text-[10px] font-extrabold uppercase text-[#94C9A9]">🥈 Tied Runners-Up</div>
+                <div class="font-bold text-xs text-white mt-1">My Old Ass</div>
+                <div class="font-bold text-xs text-white mt-0.5">Catch Me If You Can</div>
+                <div class="text-[11px] font-mono font-bold text-[#94C9A9] mt-1">Both 3.88★ avg</div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10">
+                <div class="text-[10px] font-extrabold uppercase text-[#C4B5FD]">🎭 Movie Highlights</div>
+                <div class="text-[11px] text-white/80 mt-1 leading-snug">
+                  • <strong>Hamilton</strong>: Bronte’s 5.0★<br/>
+                  • <strong>Twilight</strong>: Unrated camp ✨
+                </div>
+              </div>
+            </div>
+
+            <!-- Film Critic Generosity Bar -->
+            <div class="p-2.5 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-white/60 font-semibold">Film Critic Avgs:</span>
+              <div class="flex items-center gap-2 font-mono font-bold">
+                <span style="color:#F9A8D4">Bronte 3.78</span>
+                <span style="color:#94C9A9">Nina 3.78</span>
+                <span style="color:#FDE68A">Maja 3.61</span>
+                <span style="color:#C4B5FD">Phou 3.33</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-white/50">Next up: test your Movie Night memory &amp; browse all 10 films →</p>
+        </div>
+      `;
+    }
+
+    function renderSlide12MoviesReel() {
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1 overflow-hidden">
+          <p class="text-center text-xs text-white/50">Next up: see all 10 films ranked from highest to lowest →</p>
+        </div>
+      `;
+    }
+
+    function renderSlide12MoviesReel() {
+      const sortedMovies = [...MOVIES].sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1));
+      const top3 = sortedMovies.slice(0, 3);
+      const rest = sortedMovies.slice(3);
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1 overflow-hidden">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#C4B5FD]">After Credits • Ranked Reel</p>
+            <h2 class="font-display text-2xl font-extrabold mt-0.5">2026 Movies, Ranked.</h2>
+            <p class="text-[11px] text-white/55">Ordered from highest rated to lowest • Tap any movie for scores</p>
+          </div>
+
+          <div class="flex-1 overflow-y-auto custom-scroll space-y-2.5 pr-1 my-2">
+            <!-- Top 3 Podium with Custom Poster Art -->
+            <div class="grid grid-cols-3 gap-2">
+              ${top3.map((movie, idx) => {
+                const mem = MEMBERS[movie.chosenBy] || MEMBERS.GROUP;
+                const rankLabel = idx === 0 ? '#1' : '#2 Tie';
+                return `
+                  <div onclick="toggleMovieDetails(${movie.id})" class="rounded-2xl bg-white/[0.06] border border-white/15 overflow-hidden cursor-pointer flex flex-col justify-between hover:border-white/35 transition">
+                    <div class="relative aspect-[2/3] w-full overflow-hidden bg-black/40">
+                      ${renderCustomMoviePoster(movie.posterKey)}
+                      <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[9px] font-extrabold text-[#FDE68A] border border-white/15">
+                        ${rankLabel}
+                      </span>
+                      <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-black/80 backdrop-blur-sm text-[10px] font-display font-extrabold text-white">
+                        ${movie.avg.toFixed(2)}★
+                      </span>
+                    </div>
+                    <div class="p-2">
+                      <div class="font-bold text-[11px] text-white leading-tight line-clamp-2">${movie.title}</div>
+                      <div class="text-[9px] font-bold mt-1" style="color:${mem.color}">${movie.chosenBy}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Expanded Drawer if one of Top 3 is tapped -->
+            ${top3.some(m => m.id === state.expandedMovieId) ? (() => {
+              const m = top3.find(x => x.id === state.expandedMovieId);
+              return `
+                <div class="p-2.5 rounded-2xl bg-black/55 border border-white/20 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-white">${m.title} (${m.length}m • ${m.theme})</span>
+                    <button onclick="toggleMovieDetails(${m.id})" class="text-white/50 hover:text-white text-xs">✕</button>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 text-center">
+                    ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(name => `
+                      <div class="rounded-lg bg-white/[0.06] py-1">
+                        <div class="text-[9px] font-bold" style="color:${MEMBERS[name].color}">${name}</div>
+                        <div class="text-xs font-extrabold text-white">${m.ratings[name]}★</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            })() : ''}
+
+            <!-- Ranked #4 to #10 -->
+            <div class="space-y-1.5">
+              ${rest.map((movie, idx) => {
+                const rank = idx + 4;
+                const isExpanded = state.expandedMovieId === movie.id;
+                const mem = MEMBERS[movie.chosenBy] || MEMBERS.GROUP;
+                return `
+                  <div onclick="toggleMovieDetails(${movie.id})" class="p-2.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 cursor-pointer transition">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-[11px] font-mono font-bold text-white/45 w-5 shrink-0">#${rank}</span>
+                        <div class="min-w-0">
+                          <div class="font-bold text-xs text-white truncate">${movie.title}</div>
+                          <div class="flex items-center gap-1.5 text-[10px] text-white/55">
+                            <span class="font-bold" style="color:${mem.color}">${movie.chosenBy}</span>
+                            <span>•</span>
+                            <span>${movie.theme}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="font-display font-extrabold text-xs ${movie.avg !== null ? 'text-white' : 'text-[#F9A8D4]'}">
+                          ${movie.avg !== null ? movie.avg.toFixed(2) + '★' : 'Camp ✨'}
+                        </span>
+                        <span class="text-white/40 text-[10px]">${isExpanded ? '▲' : '▼'}</span>
+                      </div>
+                    </div>
+
+                    ${isExpanded ? `
+                      <div class="mt-2 pt-2 border-t border-white/10">
+                        ${movie.ratings ? `
+                          <div class="grid grid-cols-4 gap-1.5 text-center">
+                            ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(name => `
+                              <div class="rounded-lg bg-black/45 py-1">
+                                <div class="text-[9px] font-bold" style="color:${MEMBERS[name].color}">${name}</div>
+                                <div class="text-xs font-extrabold text-white">${movie.ratings[name]}★</div>
+                              </div>
+                            `).join('')}
+                          </div>
+                        ` : `
+                          <div class="text-[11px] text-center text-[#F9A8D4] font-medium">${movie.note}</div>
+                        `}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <p class="text-center text-[11px] text-white/50">Total watch time: <strong class="text-white">1,233 mins</strong> across 10 movie nights</p>
+        </div>
+      `;
+    }
+
+    function renderSlide13HomeField() {
+      const isBooks = state.homeFieldTab === 'books';
+      const rows = isBooks ? [
+        { name: 'Bronte', own: 3.67, others: 2.83, diff: '+0.84★', positive: true, note: 'Rated Flowers for Algernon 5.0★ & Hail Mary 4.0★' },
+        { name: 'Maja', own: 3.83, others: 3.10, diff: '+0.73★', positive: true, note: 'Gave 5.0★ to I Who Have Never Known Men' },
+        { name: 'Nina', own: 3.67, others: 3.00, diff: '+0.67★', positive: true, note: 'Backed Parable (3.5★), Never Let Me Go (4★) & Rebecca (3.5★)' },
+        { name: 'Phouvana', own: 2.67, others: 3.00, diff: '-0.33★', positive: false, note: 'Only member who rated others’ picks higher than her own!' }
+      ] : [
+        { name: 'Maja', own: 4.50, others: 3.36, diff: '+1.14★', positive: true, note: '5.0★ for Pride & Prejudice + 4.0★ for Catch Me If You Can' },
+        { name: 'Bronte', own: 4.50, others: 3.57, diff: '+0.93★', positive: true, note: '5.0★ for Hamilton + 4.0★ for My Old Ass' },
+        { name: 'Nina', own: 4.00, others: 3.71, diff: '+0.29★', positive: true, note: '4.0★ for both Philadelphia & Eternal Sunshine' },
+        { name: 'Phouvana', own: 3.25, others: 3.36, diff: '-0.11★', positive: false, note: 'Stayed our toughest critic even on her own picks!' }
+      ];
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#FDE68A]">Bonus Stat • Home-Field Advantage</p>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/75">
+                ${isBooks ? '+0.48★ Club Avg' : '+0.56★ Club Avg'}
+              </span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Do We Hype Our Own Picks?</h2>
+            <p class="text-xs text-white/60 mt-0.5">Comparing each member’s ratings on their own picks vs. everyone else’s.</p>
+          </div>
+
+          <!-- Books vs Movies Toggle -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/45 border border-white/10 my-2">
+            <button onclick="setHomeFieldTab('books')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${isBooks ? 'bg-white text-black shadow' : 'text-white/65 hover:text-white'}">
+              📚 Book Picks
+            </button>
+            <button onclick="setHomeFieldTab('movies')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold transition ${!isBooks ? 'bg-white text-black shadow' : 'text-white/65 hover:text-white'}">
+              🎬 Movie Picks
+            </button>
+          </div>
+
+          <!-- Member Cards -->
+          <div class="space-y-2 my-auto">
+            ${rows.map(row => {
+              const m = MEMBERS[row.name];
+              return `
+                <div class="p-3 rounded-2xl border bg-white/[0.05] flex items-center justify-between gap-3" style="border-color:${m.borderSoft}; background: linear-gradient(135deg, ${m.bgSoft}, rgba(18,18,24,0.75))">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-extrabold text-sm sm:text-base" style="color:${m.color}">${row.name}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/40 text-white/80">
+                        Own: <strong>${row.own.toFixed(2)}★</strong> vs Others: <strong>${row.others.toFixed(2)}★</strong>
+                      </span>
+                    </div>
+                    <p class="text-[10px] text-white/65 mt-1 leading-snug">${row.note}</p>
+                  </div>
+
+                  <div class="text-center shrink-0 px-2.5 py-2 rounded-2xl bg-black/45 border border-white/10 min-w-[66px]">
+                    <div class="font-display text-base font-extrabold ${row.positive ? 'text-[#86EFAC]' : 'text-[#C4B5FD]'}">${row.diff}</div>
+                    <div class="text-[8px] font-extrabold uppercase tracking-wider text-white/50 mt-0.5">
+                      ${row.positive ? 'BOOST' : 'HUMBLE'}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <p class="text-center text-[11px] text-white/50 pt-1">
+            ${isBooks
+              ? 'Bronte (+0.84★) & Maja (+0.73★) backed their picks, while Phouvana stayed humble!'
+              : 'Maja (+1.14★) & Bronte (+0.93★) both gave their own movie picks 5.0★!'}
+          </p>
+        </div>
+      `;
+    }
+
+    function renderSlide14Shelf() {
+      const filteredBooks = state.shelfFilter === 'ALL'
+        ? BOOKS
+        : BOOKS.filter(b => b.chosenBy === state.shelfFilter);
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1 overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#86EFAC]">2026 Complete Archive</p>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#86EFAC]/20 text-[#86EFAC] border border-[#86EFAC]/40">
+                Quiz Score: ${state.points} pts
+              </span>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold mt-0.5">Our Full 13-Book Shelf.</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex gap-1.5 overflow-x-auto py-2 shrink-0">
+            ${['ALL', 'Bronte', 'Nina', 'Phouvana', 'Maja', 'GROUP'].map(f => {
+              const active = state.shelfFilter === f;
+              const mem = MEMBERS[f];
+              const activeStyle = active && mem
+                ? `background:${mem.color}; color:#09090B; border-color:${mem.color};`
+                : active
+                  ? `background:#FFFFFF; color:#09090B; border-color:#FFFFFF;`
+                  : mem
+                    ? `background:${mem.bgSoft}; color:${mem.color}; border-color:${mem.borderSoft};`
+                    : `background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.75); border-color:transparent;`;
+              return `
+                <button onclick="setShelfFilter('${f}')" style="${activeStyle}" class="px-2.5 py-1 rounded-xl border text-[11px] font-bold shrink-0 transition">
+                  ${f === 'ALL' ? 'All (13)' : f}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Interactive Scrollable Shelf -->
+          <div class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 my-1">
+            ${filteredBooks.map(book => {
+              const isExpanded = state.expandedBookId === book.id;
+              const mem = MEMBERS[book.chosenBy] || MEMBERS.GROUP;
+              return `
+                <div onclick="toggleBookDetails(${book.id})" class="p-3 rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 cursor-pointer transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-mono text-white/45">${book.month}</span>
+                        <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                        <span class="text-[10px] font-bold" style="color:${mem.color}">${book.chosenBy}</span>
+                        <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                        <span class="text-[10px] text-white/50">${book.genre}</span>
+                      </div>
+                      <div class="font-bold text-xs sm:text-sm text-white truncate mt-0.5">${book.title}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-display font-extrabold text-sm text-white">${book.avg.toFixed(2)}★</span>
+                      <span class="text-white/40 text-xs">${isExpanded ? '▲' : '▼'}</span>
+                    </div>
+                  </div>
+
+                  ${isExpanded ? `
+                    <div class="mt-2.5 pt-2 border-t border-white/10 space-y-2">
+                      <div class="flex justify-between text-[10px] text-white/55">
+                        <span>Published: ${book.year}</span>
+                        <span>Length: ${book.length} pages</span>
+                      </div>
+                      <div class="grid grid-cols-4 gap-1.5 text-center">
+                        ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(m => `
+                          <div class="rounded-lg bg-black/45 py-1">
+                            <div class="text-[9px] font-bold" style="color:${MEMBERS[m].color}">${m}</div>
+                            <div class="text-xs font-extrabold text-white">${book.ratings[m]}★</div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Share & Replay Actions -->
+          <div class="grid grid-cols-2 gap-2 pt-2 shrink-0">
+            <button onclick="copySummaryCard()" class="py-3 rounded-2xl bg-white/12 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+              📋 Copy Recap Text
+            </button>
+            <button onclick="replayWrapped()" class="py-3 rounded-2xl bg-gradient-to-r from-[#C084FC] to-[#FF4FD8] text-black font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+              ↺ Replay Wrapped
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE HANDLERS
+    // =========================================================================
+    function updateQuiz1Slider(val) {
+      state.quiz1CurrentSlider = parseFloat(val);
+      const display = document.getElementById('quiz1-val-display');
+      if (display) display.textContent = `${state.quiz1CurrentSlider.toFixed(2)} ★`;
+    }
+
+    function submitQuiz1Guess() {
+      const qIdx = state.quiz1Index;
+      if (state.quiz1Answers[qIdx]) return;
+      const book = getBookById(RATING_QUIZ_BOOKS[qIdx].bookId);
+      const guess = state.quiz1CurrentSlider;
+      const diff = Math.abs(guess - book.avg);
+      const earned = diff <= 0.15 ? 100 : diff <= 0.5 ? 60 : 20;
+
+      state.quiz1Answers[qIdx] = { guess, actual: book.avg, diff, earned };
+      addPoints(earned);
+      if (diff <= 0.3) launchConfetti();
+      renderApp();
+    }
+
+    function selectQuiz1Round(idx) {
+      state.quiz1Index = idx;
+      state.quiz1CurrentSlider = 3.0;
+      renderApp();
+    }
+
+    function selectGenre(genre) {
+      state.selectedGenre = genre;
+      renderApp();
+    }
+
+    function answerMatchQuiz(bookId, memberName) {
+      if (state.quiz2Answers[bookId]) return;
+      state.quiz2Answers[bookId] = memberName;
+      const book = getBookById(bookId);
+      if (book.chosenBy === memberName) {
+        addPoints(50);
+        if (Object.keys(state.quiz2Answers).length === MATCH_QUIZ_BOOKS.length) {
+          launchConfetti();
+        }
+      }
+      renderApp();
+    }
+
+    function setShelfFilter(filter) {
+      state.shelfFilter = filter;
+      state.expandedBookId = null;
+      renderApp();
+    }
+
+    function toggleBookDetails(bookId) {
+      state.expandedBookId = state.expandedBookId === bookId ? null : bookId;
+      renderApp();
+    }
+
+    function toggleMovieDetails(movieId) {
+      state.expandedMovieId = state.expandedMovieId === movieId ? null : movieId;
+      renderApp();
+    }
+
+    function setReadingAgeMode(mode) {
+      state.readingAgeMode = mode;
+      renderApp();
+    }
+
+    function selectTastePair(m1, m2) {
+      state.selectedPair = [m1, m2];
+      renderApp();
+    }
+
+    function setHomeFieldTab(tab) {
+      state.homeFieldTab = tab;
+      renderApp();
+    }
+
+    function copySummaryCard() {
+      const summary = [
+        '📚✨ 2026 BOOK CLUB WRAPPED (Bronte, Nina, Phouvana & Maja)',
+        '• 13 Books • 22 Meetings • 4,100 Pages (3.09★ club avg)',
+        '• #1 Book: Flowers for Algernon (4.50★) | #2: Never Let Me Go (4.13★)',
+        '• Top Curator: Bronte (3.33★ avg) | Taste Twins: Bronte & Maja (85% match)',
+        '• Reading Ages: Nina 42 • Maja 35 • Bronte 27 • Phouvana 26',
+        '• 🎬 10 Movie Nights (1,233 mins) — #1: Pride and Prejudice (4.25★)'
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Wrapped recap copied to clipboard! 📋');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function replayWrapped() {
+      state.currentSlide = 0;
+      state.points = 0;
+      state.quiz1Index = 0;
+      state.quiz1CurrentSlider = 3.0;
+      state.quiz1Answers = {};
+      state.quiz2Answers = {};
+      state.readingAgeMode = 'top';
+      state.selectedPair = ['Bronte', 'Maja'];
+      state.homeFieldTab = 'books';
+      state.expandedMovieId = null;
+      state.shelfFilter = 'ALL';
+      state.expandedBookId = null;
+      document.getElementById('score-pill').classList.add('hidden');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & RENDER ENGINE
+    // =========================================================================
+    function goToSlide(index) {
+      if (index < 0 || index >= TOTAL_SLIDES) return;
+      state.currentSlide = index;
+      renderApp();
+      if (index === 3 || index === 9 || index === 11 || index === 14) {
+        setTimeout(launchConfetti, 250);
+      }
+    }
+
+    function renderProgressBars() {
+      const container = document.getElementById('progress-container');
+      container.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => {
+        const filled = i <= state.currentSlide;
+        return `
+          <button
+            type="button"
+            onclick="goToSlide(${i})"
+            aria-label="Go to slide ${i + 1}"
+            class="h-1.5 rounded-full transition-all duration-300 ${filled ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]' : 'bg-white/20 hover:bg-white/35'}">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderApp() {
+      // Update background mesh
+      document.getElementById('mesh-bg').style.background = SLIDE_MESHES[state.currentSlide];
+
+      // Update progress bars & counter
+      renderProgressBars();
+      document.getElementById('slide-indicator').textContent = `${state.currentSlide + 1} / ${TOTAL_SLIDES}`;
+
+      // Render active slide
+      const viewport = document.getElementById('slide-viewport');
+      const slideRenderers = [
+        renderSlide0,
+        renderSlide1,
+        renderSlide2,
+        renderSlide3,
+        renderSlide4,
+        renderSlide5,
+        renderSlide6,
+        renderSlide7,
+        renderSlide8ReadingAge,
+        renderSlide9TasteTwins,
+        renderSlide10Superlatives,
+        renderSlide11MoviesOverview,
+        renderSlide12MoviesReel,
+        renderSlide13HomeField,
+        renderSlide14Shelf
+      ];
+      viewport.innerHTML = slideRenderers[state.currentSlide]();
+      viewport.scrollTop = 0;
+
+      // Update Footer Buttons
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+
+      btnPrev.disabled = state.currentSlide === 0;
+      if (state.currentSlide === TOTAL_SLIDES - 1) {
+        btnNextLabel.textContent = 'Done';
+        btnNext.onclick = () => showToast('You reached the end of 2026 Wrapped! 🎉');
+      } else {
+        btnNextLabel.textContent = state.currentSlide === 0 ? 'Begin' : 'Next';
+        btnNext.onclick = () => goToSlide(state.currentSlide + 1);
+      }
+
+      // Trigger number counter animations if present
+      if (state.currentSlide === 1) {
+        animateNumbers();
+      }
+    }
+
+    // Event Listeners for Buttons, Edge Tap Zones & Keyboard
+    document.getElementById('btn-prev').addEventListener('click', () => goToSlide(state.currentSlide - 1));
+    document.getElementById('tap-zone-prev').addEventListener('click', () => goToSlide(state.currentSlide - 1));
+    document.getElementById('tap-zone-next').addEventListener('click', () => goToSlide(state.currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') goToSlide(state.currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(state.currentSlide - 1);
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
