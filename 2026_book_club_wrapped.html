@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,7 +15,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Syne', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
           },
           colors: {
             bronte: '#F9A8D4',   // Pastel Pink
@@ -40,6 +40,28 @@
       color: #FAFAFA;
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Improved mobile typography breathing room */
+    #slide-viewport {
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+
+    #slide-viewport h1,
+    #slide-viewport h2,
+    #slide-viewport h3 {
+      line-height: 1.22 !important;
+      letter-spacing: -0.01em;
+    }
+
+    #slide-viewport .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Animated Aurora Mesh Backgrounds per Slide */
@@ -154,7 +176,7 @@
     <!-- Top Progress Bars & Header -->
     <header class="relative z-30 pt-3.5 px-4 pb-2 flex flex-col gap-2.5 bg-gradient-to-b from-black/60 to-transparent">
       <!-- Segmented Story Bars -->
-      <div id="progress-container" class="grid grid-cols-15 gap-1 w-full" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+      <div id="progress-container" class="grid grid-cols-17 gap-1 w-full" style="grid-template-columns: repeat(17, minmax(0, 1fr));">
         <!-- Populated by JS -->
       </div>
 
@@ -168,7 +190,7 @@
           <span id="score-pill" class="hidden px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-[#86EFAC] border border-[#86EFAC]/30">
             Pts: <span id="live-score">0</span>
           </span>
-          <span id="slide-indicator" class="text-[11px] font-mono text-white/50">1 / 15</span>
+          <span id="slide-indicator" class="text-[11px] font-mono text-white/50">1 / 17</span>
         </div>
       </div>
     </header>
@@ -178,7 +200,7 @@
     <div id="tap-zone-next" aria-label="Next slide" class="fixed sm:absolute top-16 bottom-20 right-0 w-10 z-20 cursor-pointer"></div>
 
     <!-- Dynamic Slide Viewport -->
-    <section id="slide-viewport" class="relative z-20 flex-1 overflow-y-auto custom-scroll px-5 py-2 flex flex-col justify-between">
+    <section id="slide-viewport" class="relative z-20 flex-1 overflow-y-auto custom-scroll px-5 py-4 flex flex-col justify-between">
       <!-- Slide content injected dynamically -->
     </section>
 
@@ -231,11 +253,37 @@
         borderSoft: 'rgba(148, 201, 169, 0.48)',
         textClass: 'text-[#94C9A9]',
         badgeBg: 'bg-[#94C9A9]/20 border-[#94C9A9]/50 text-[#DCFCE7]',
-        avgGiven: 3.15,
+        avgGiven: 3.04,
         picksAvg: 3.13,
         title: 'The Wildcard',
         emoji: '⚡',
         desc: 'Marched to her own beat—championed Parable of the Sower (3.5★) & Rebecca (3.5★) while delivering Never Let Me Go (4.13 avg).'
+      },
+      Phouvana: {
+        name: 'Phouvana',
+        color: '#C4B5FD',
+        bgSoft: 'rgba(196, 181, 253, 0.16)',
+        borderSoft: 'rgba(196, 181, 253, 0.48)',
+        textClass: 'text-[#C4B5FD]',
+        badgeBg: 'bg-[#C4B5FD]/20 border-[#C4B5FD]/50 text-[#EDE9FE]',
+        avgGiven: 2.77,
+        picksAvg: 2.65,
+        title: 'The Tough Critic',
+        emoji: '🧐',
+        desc: 'Hardest critic to impress (2.77 avg given), handed out two rare 1.0★ ratings, yet crowned Never Let Me Go at 4.5★.'
+      },
+      Maja: {
+        name: 'Maja',
+        color: '#FDE68A',
+        bgSoft: 'rgba(253, 230, 138, 0.16)',
+        borderSoft: 'rgba(253, 230, 138, 0.48)',
+        textClass: 'text-[#FDE68A]',
+        badgeBg: 'bg-[#FDE68A]/20 border-[#FDE68A]/50 text-[#FEF3C7]',
+        avgGiven: 3.23,
+        picksAvg: 3.29,
+        title: 'The Hype Woman',
+        emoji: '✨',
+        desc: 'Most generous rater (3.23 avg given) and gave the club’s only 5.0★ outside of Flowers for Algernon—for her own pick, I Who Have Never Known Men.'
       },
       Phouvana: {
         name: 'Phouvana',
@@ -286,7 +334,7 @@
       { id: 10, title: "Something Wicked This Way Comes", chosenBy: "Bronte", month: "Sept", genre: "Horror", length: 317, year: 1962, ratings: { Bronte: 2, Nina: 2, Phouvana: 1, Maja: 2 }, avg: 1.75 },
       { id: 11, title: "Rebecca", chosenBy: "Nina", month: "Nov", genre: "Thriller", length: 410, year: 1938, ratings: { Bronte: 2, Nina: 3.5, Phouvana: 2.5, Maja: 2.5 }, avg: 2.625 },
       { id: 12, title: "Strange Pictures", chosenBy: "Phouvana", month: "Nov", genre: "Thriller", length: 240, year: 2022, ratings: { Bronte: 2.25, Nina: 1.5, Phouvana: 3, Maja: 3 }, avg: 2.4375 },
-      { id: 13, title: "The Most Wonderful Crime of the Year", chosenBy: "GROUP", month: "Dec", genre: "Romance", length: 304, year: 2024, ratings: { Bronte: 3, Nina: 3, Phouvana: 3, Maja: 3 }, avg: 3.00 }
+      { id: 13, title: "The Most Wonderful Crime of the Year", chosenBy: "GROUP", month: "Dec", genre: "Romance", length: 304, year: 2024, ratings: { Bronte: 3, Nina: 1.5, Phouvana: 1, Maja: 2.5 }, avg: 2.00 }
     ];
 
     // =========================================================================
@@ -424,7 +472,7 @@
     // =========================================================================
     // 2. CONFIGURATION, QUIZ PROMPTS & STATE
     // =========================================================================
-    const TOTAL_SLIDES = 15;
+    const TOTAL_SLIDES = 17;
 
     const SLIDE_MESHES = [
       'radial-gradient(circle at 20% 20%, rgba(249,168,212,0.22), transparent 55%), radial-gradient(circle at 80% 80%, rgba(196,181,253,0.22), transparent 55%)',
@@ -438,6 +486,8 @@
       'radial-gradient(circle at 30% 20%, rgba(254,215,170,0.22), transparent 55%), radial-gradient(circle at 75% 80%, rgba(148,201,169,0.2), transparent 55%)',
       'radial-gradient(circle at 25% 25%, rgba(249,168,212,0.24), transparent 55%), radial-gradient(circle at 75% 75%, rgba(253,230,138,0.22), transparent 55%)',
       'radial-gradient(circle at 75% 20%, rgba(56,189,248,0.22), transparent 55%), radial-gradient(circle at 25% 80%, rgba(249,168,212,0.18), transparent 55%)',
+      'radial-gradient(circle at 25% 20%, rgba(148,201,169,0.26), transparent 55%), radial-gradient(circle at 75% 80%, rgba(56,189,248,0.22), transparent 55%)',
+      'radial-gradient(circle at 75% 20%, rgba(249,168,212,0.24), transparent 55%), radial-gradient(circle at 25% 80%, rgba(253,230,138,0.2), transparent 55%)',
       'radial-gradient(circle at 30% 20%, rgba(253,230,138,0.24), transparent 55%), radial-gradient(circle at 80% 80%, rgba(196,181,253,0.2), transparent 55%)',
       'radial-gradient(circle at 70% 25%, rgba(196,181,253,0.24), transparent 55%), radial-gradient(circle at 25% 75%, rgba(249,168,212,0.2), transparent 55%)',
       'radial-gradient(circle at 25% 20%, rgba(253,230,138,0.24), transparent 55%), radial-gradient(circle at 75% 80%, rgba(249,168,212,0.22), transparent 55%)',
@@ -447,9 +497,9 @@
     const GENRE_STATS = [
       { genre: 'Sci-Fi', count: 3, avg: 4.125, color: '#C084FC', books: ['Flowers for Algernon', 'Project Hail Mary', 'Never Let Me Go'] },
       { genre: 'Dystopia', count: 2, avg: 3.25, color: '#FDE68A', books: ['Parable of the Sower', 'I Who Have Never Known Men'] },
-      { genre: 'Romance', count: 2, avg: 2.625, color: '#F9A8D4', books: ['Normal People', 'The Most Wonderful Crime of the Year'] },
       { genre: 'Thriller', count: 2, avg: 2.53125, color: '#38BDF8', books: ['Rebecca', 'Strange Pictures'] },
       { genre: 'Horror', count: 2, avg: 2.375, color: '#FB7185', books: ['Carrie', 'Something Wicked This Way Comes'] },
+      { genre: 'Romance', count: 2, avg: 2.125, color: '#F9A8D4', books: ['Normal People', 'The Most Wonderful Crime of the Year'] },
       { genre: 'Young Adult', count: 1, avg: 3.25, color: '#94C9A9', books: ['Turtles All the Way Down'] },
       { genre: 'Historical Fiction', count: 1, avg: 3.00, color: '#FDBA74', books: ['The Island of Sea Women'] }
     ];
@@ -464,7 +514,7 @@
       { bookId: 6, clue: 'May • 476-page Sci-Fi space survival marathon' },
       { bookId: 7, clue: 'Jun • Heartbreaking 2005 Sci-Fi boarding school story' },
       { bookId: 9, clue: 'Aug • 1995 Dystopian mystery with a 2.5★ rating gap' },
-      { bookId: 12, clue: 'Nov • 2022 Japanese sketch & drawing mystery Thriller' }
+      { bookId: 8, clue: 'Jul • 2018 Irish contemporary Romance by Sally Rooney' }
     ];
 
     const state = {
@@ -477,6 +527,7 @@
       selectedGenre: 'Sci-Fi',
       readingAgeMode: 'top',
       selectedPair: ['Bronte', 'Maja'],
+      selectedTop3Member: 'Bronte',
       homeFieldTab: 'books',
       expandedMovieId: null,
       shelfFilter: 'ALL',
@@ -692,7 +743,7 @@
 
           <div class="pb-1">
             <p class="text-xs text-white/45">Tap <strong class="text-white/80">Begin</strong> below to start your story</p>
-          </div>
+          <p class="text-center text-xs text-white/50">Average book length: <strong class="text-white/80">315 pages</strong> • Group average rating: <strong class="text-white/80">3.01 ★</strong></p>
         </div>
       `;
     }
@@ -746,7 +797,7 @@
             </div>
           </div>
 
-          <p class="text-center text-xs text-white/50">Average book length: <strong class="text-white/80">315 pages</strong> • Group average rating: <strong class="text-white/80">3.09 ★</strong></p>
+          <p class="text-center text-xs text-white/50">Spread between our softest &amp; toughest critic: <strong class="text-white">0.46 stars</strong>.</p>
         </div>
       `;
     }
@@ -1286,27 +1337,27 @@
           </div>
 
           <div class="space-y-2.5 my-auto">
-            <!-- Most Polarizing -->
-            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#C4B5FD]/15 via-white/[0.05] to-[#FDE68A]/15 border border-[#FDE68A]/35">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE68A]">🌶️ Most Polarizing (2.5★ Gap!)</span>
-                <span class="text-xs font-bold text-white/70">3.88★ avg</span>
-              </div>
-              <div class="font-display text-base font-extrabold text-white mt-0.5">I Who Have Never Known Men</div>
-              <p class="text-[11px] text-white/75 mt-1">
-                <span class="text-[#FDE68A] font-bold">Maja</span> gave it a <strong>5.0★</strong> masterpiece rating while <span class="text-[#C4B5FD] font-bold">Phouvana</span> gave it <strong>2.5★</strong>.
-              </p>
-            </div>
-
-            <!-- Hive Mind Award -->
+            <!-- Holiday Plot Twist Award -->
             <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#38BDF8]/15 to-white/[0.05] border border-[#38BDF8]/35">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">🧠 Hive Mind Award (Zero Variance)</span>
-                <span class="text-xs font-bold text-white/70">3.00★ unanimous</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">❄️ Holiday Naughty List (2.0★ Gap)</span>
+                <span class="text-xs font-bold text-white/70">2.00★ avg</span>
               </div>
               <div class="font-display text-base font-extrabold text-white mt-0.5">The Most Wonderful Crime of the Year</div>
               <p class="text-[11px] text-white/75 mt-1">
-                Our December group pick united all four brains: <strong>3.0★, 3.0★, 3.0★, 3.0★</strong> straight across the board!
+                Our Dec group pick split the room: <strong style="color:#F9A8D4">Bronte (3.0★)</strong> &amp; <strong style="color:#FDE68A">Maja (2.5★)</strong> vs. <strong style="color:#94C9A9">Nina (1.5★)</strong> &amp; <strong style="color:#C4B5FD">Phouvana (1.0★)</strong>.
+              </p>
+            </div>
+
+            <!-- Most Divisive Book Award: Parable of the Sower -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#F9A8D4]/15 to-white/[0.05] border border-[#F9A8D4]/35">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#F9A8D4]">⚖️ House Divided (2.0★ Gap)</span>
+                <span class="text-xs font-bold text-white/70">2.63★ avg</span>
+              </div>
+              <div class="font-display text-base font-extrabold text-white mt-0.5">Parable of the Sower</div>
+              <p class="text-[11px] text-white/75 mt-1">
+                <strong style="color:#94C9A9">Nina (3.5★)</strong> championed her dystopian pick while <strong style="color:#FDE68A">Maja (3.0★)</strong> &amp; <strong style="color:#C4B5FD">Phouvana (2.5★)</strong> met in the middle—and <strong style="color:#F9A8D4">Bronte (1.5★)</strong> wasn’t having it!
               </p>
             </div>
 
@@ -1328,7 +1379,136 @@
             </div>
           </div>
 
-          <p class="text-center text-xs text-white/50">Runner-up for spicy debate: <em>Parable of the Sower</em> (2.0★ gap).</p>
+          <p class="text-center text-xs text-white/50">Only one unanimous score? Closest consensus was <em>Normal People</em> (0.5★ gap).</p>
+        </div>
+      `;
+    }
+
+    function renderSlideGrowth2025() {
+      const growthRows = [
+        { name: 'Nina', y2025: 2.50, y2026: 3.04, diff: '+0.54★' },
+        { name: 'Bronte', y2025: 2.55, y2026: 3.02, diff: '+0.47★' },
+        { name: 'Maja', y2025: 2.91, y2026: 3.23, diff: '+0.32★' },
+        { name: 'Phouvana', y2025: 2.64, y2026: 2.77, diff: '+0.13★' }
+      ];
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#94C9A9]">Chapter 09 • Year-Over-Year</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">2025 vs. 2026 Growth.</h2>
+            <p class="text-xs text-white/60 mt-0.5">Did we get more generous ("rate-flation")—or just pick better books?</p>
+          </div>
+
+          <div class="space-y-2.5 my-auto py-1">
+            <!-- Top Club Comparison Cards -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+                <div class="text-[10px] font-bold text-white/50 uppercase">Books</div>
+                <div class="font-display text-2xl font-extrabold text-[#94C9A9] mt-0.5">13</div>
+                <div class="text-[10px] text-white/60">vs 12 in ’25</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+                <div class="text-[10px] font-bold text-white/50 uppercase">Meetings</div>
+                <div class="font-display text-2xl font-extrabold text-[#38BDF8] mt-0.5">22</div>
+                <div class="text-[10px] text-white/60">vs 21 in ’25</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-[#86EFAC]/20 to-white/[0.06] border border-[#86EFAC]/40 text-center">
+                <div class="text-[10px] font-bold text-[#86EFAC] uppercase">Club Avg</div>
+                <div class="font-display text-2xl font-extrabold text-white mt-0.5">3.01</div>
+                <div class="text-[10px] text-[#86EFAC] font-bold">+0.39★ jump!</div>
+              </div>
+            </div>
+
+            <!-- Individual Rate-Flation Breakdown -->
+            <div class="space-y-1.5">
+              ${growthRows.map(r => {
+                const m = MEMBERS[r.name];
+                return `
+                  <div class="p-2.5 rounded-2xl border bg-white/[0.05] flex items-center justify-between gap-2" style="border-color:${m.borderSoft}">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="font-display font-extrabold text-sm" style="color:${m.color}">${r.name}</span>
+                      <span class="text-[11px] font-mono text-white/60">${r.y2025.toFixed(2)}★ → <strong class="text-white">${r.y2026.toFixed(2)}★</strong></span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-lg bg-[#86EFAC]/15 border border-[#86EFAC]/35 text-[11px] font-mono font-extrabold text-[#86EFAC]">
+                      ${r.diff}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- 2025 Podium Highlight -->
+            <div class="p-2.5 rounded-2xl bg-black/40 border border-white/10 text-[11px] text-white/75 flex items-center justify-between gap-2">
+              <span><strong>2025 Top Book:</strong> <em>My Sweet Audrina</em> (3.50★)</span>
+              <span class="text-white/50">Lowest: <em>Vera Wong</em> (1.75★)</span>
+            </div>
+          </div>
+
+          <p class="text-center text-[11px] text-white/50">In 2025, our club average was <strong>2.62★</strong> (12 books). Every single member rated higher in 2026!</p>
+        </div>
+      `;
+    }
+
+    function renderSlideMemberTop3() {
+      const activeName = state.selectedTop3Member;
+      const m = MEMBERS[activeName];
+      const top3 = [...BOOKS]
+        .sort((a, b) => b.ratings[activeName] - a.ratings[activeName] || b.avg - a.avg)
+        .slice(0, 3);
+      const medals = ['🥇', '🥈', '🥉'];
+
+      return `
+        <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#F9A8D4]">Chapter 10 • Personal Podiums</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">Everyone’s Top 3 Books.</h2>
+            <p class="text-xs text-white/60 mt-0.5">Tap a member below to reveal their 2026 favorites.</p>
+          </div>
+
+          <!-- Member Tabs -->
+          <div class="grid grid-cols-4 gap-1.5 my-2">
+            ${['Bronte', 'Nina', 'Phouvana', 'Maja'].map(name => {
+              const mem = MEMBERS[name];
+              const isSelected = name === activeName;
+              return `
+                <button
+                  type="button"
+                  onclick="selectTop3Member('${name}')"
+                  style="${isSelected ? `background:${mem.color}; color:#09090B; border-color:${mem.color};` : `background:${mem.bgSoft}; color:${mem.color}; border-color:${mem.borderSoft};`}"
+                  class="py-2 rounded-xl border text-xs font-extrabold transition active:scale-95">
+                  ${name}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Selected Member's Top 3 -->
+          <div class="space-y-2.5 my-auto">
+            ${top3.map((book, idx) => `
+              <div class="p-3.5 rounded-2xl border bg-white/[0.06] flex items-center justify-between gap-3" style="border-color:${m.borderSoft}; background: linear-gradient(135deg, ${m.bgSoft}, rgba(18,18,24,0.75))">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="text-2xl shrink-0">${medals[idx]}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-extrabold text-sm sm:text-base text-white truncate">${book.title}</div>
+                    <div class="flex items-center gap-2 mt-1 text-[11px] text-white/60">
+                      <span>${book.genre}</span>
+                      <span>•</span>
+                      <span>Picked by <strong style="color:${MEMBERS[book.chosenBy].color}">${book.chosenBy}</strong></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 bg-black/45 px-2.5 py-1.5 rounded-xl border border-white/10">
+                  <div class="font-display text-lg font-extrabold" style="color:${m.color}">${book.ratings[activeName]}★</div>
+                  <div class="text-[9px] text-white/50">AVG ${book.avg.toFixed(2)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <p class="text-center text-[11px] text-white/50">
+            ${activeName}’s overall 2026 average: <strong class="text-white">${m.avgGiven.toFixed(2)}★</strong> across all 13 books
+          </p>
         </div>
       `;
     }
@@ -1342,7 +1522,7 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FDE68A]/15 text-[#FDE68A] border border-[#FDE68A]/35">🎬 Bonus Reel</span>
             </div>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">We Watched Together Too.</h2>
-            <p class="text-xs text-white/60 mt-0.5">Spoiler: we’re way easier film critics (<strong class="text-white">3.62★</strong>) than book critics (<strong class="text-white">3.09★</strong>)!</p>
+            <p class="text-xs text-white/60 mt-0.5">Spoiler: we’re way easier film critics (<strong class="text-white">3.62★</strong>) than book critics (<strong class="text-white">3.01★</strong>)!</p>
           </div>
 
           <div class="space-y-2.5 my-auto py-1">
@@ -1390,8 +1570,9 @@
               <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10">
                 <div class="text-[10px] font-extrabold uppercase text-[#C4B5FD]">🎭 Movie Highlights</div>
                 <div class="text-[11px] text-white/80 mt-1 leading-snug">
-                  • <strong>Hamilton</strong>: Bronte’s 5.0★<br/>
-                  • <strong>Twilight</strong>: Unrated camp ✨
+                  • <strong>Hamilton</strong>: Bronte’s 5.0★ (2.0★ gap)<br/>
+                  • <strong>Twilight</strong>: Unrated camp ✨<br/>
+                  • <strong>Philadelphia</strong>: 3.19★ lowest avg
                 </div>
               </div>
             </div>
@@ -1408,14 +1589,6 @@
             </div>
           </div>
 
-          <p class="text-center text-xs text-white/50">Next up: test your Movie Night memory &amp; browse all 10 films →</p>
-        </div>
-      `;
-    }
-
-    function renderSlide12MoviesReel() {
-      return `
-        <div class="slide-enter flex-1 flex flex-col justify-between py-1 overflow-hidden">
           <p class="text-center text-xs text-white/50">Next up: see all 10 films ranked from highest to lowest →</p>
         </div>
       `;
@@ -1610,9 +1783,12 @@
     }
 
     function renderSlide14Shelf() {
-      const filteredBooks = state.shelfFilter === 'ALL'
-        ? BOOKS
-        : BOOKS.filter(b => b.chosenBy === state.shelfFilter);
+      const isMemberView = ['Bronte', 'Nina', 'Phouvana', 'Maja'].includes(state.shelfFilter);
+      const filteredBooks = isMemberView
+        ? [...BOOKS].sort((a, b) => b.ratings[state.shelfFilter] - a.ratings[state.shelfFilter] || b.avg - a.avg)
+        : state.shelfFilter === 'GROUP'
+          ? BOOKS.filter(b => b.chosenBy === 'GROUP')
+          : BOOKS;
 
       return `
         <div class="slide-enter flex-1 flex flex-col justify-between py-1 overflow-hidden">
@@ -1631,6 +1807,12 @@
             ${['ALL', 'Bronte', 'Nina', 'Phouvana', 'Maja', 'GROUP'].map(f => {
               const active = state.shelfFilter === f;
               const mem = MEMBERS[f];
+              const isMem = ['Bronte', 'Nina', 'Phouvana', 'Maja'].includes(f);
+              const label = f === 'ALL'
+                ? `All (${BOOKS.length})`
+                : f === 'GROUP'
+                  ? `Group Pick (1)`
+                  : f;
               const activeStyle = active && mem
                 ? `background:${mem.color}; color:#09090B; border-color:${mem.color};`
                 : active
@@ -1640,17 +1822,24 @@
                     : `background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.75); border-color:transparent;`;
               return `
                 <button onclick="setShelfFilter('${f}')" style="${activeStyle}" class="px-2.5 py-1 rounded-xl border text-[11px] font-bold shrink-0 transition">
-                  ${f === 'ALL' ? 'All (13)' : f}
+                  ${label}
                 </button>
               `;
             }).join('')}
           </div>
+          <p class="text-[10px] text-white/50 -mt-1 mb-1">
+            ${isMemberView
+              ? `Showing all 13 books sorted by <strong style="color:${MEMBERS[state.shelfFilter].color}">${state.shelfFilter}’s</strong> ratings (highest to lowest).`
+              : 'Tap a member’s name to see their ratings for all 13 books, or tap any book to expand.'}
+          </p>
 
           <!-- Interactive Scrollable Shelf -->
           <div class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 my-1">
             ${filteredBooks.map(book => {
               const isExpanded = state.expandedBookId === book.id;
               const mem = MEMBERS[book.chosenBy] || MEMBERS.GROUP;
+              const displayScore = isMemberView ? `${book.ratings[state.shelfFilter]}★` : `${book.avg.toFixed(2)}★`;
+              const scoreColor = isMemberView ? MEMBERS[state.shelfFilter].color : '#FFFFFF';
               return `
                 <div onclick="toggleBookDetails(${book.id})" class="p-3 rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 cursor-pointer transition">
                   <div class="flex items-center justify-between gap-2">
@@ -1665,7 +1854,10 @@
                       <div class="font-bold text-xs sm:text-sm text-white truncate mt-0.5">${book.title}</div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                      <span class="font-display font-extrabold text-sm text-white">${book.avg.toFixed(2)}★</span>
+                      <div class="text-right">
+                        <span class="font-display font-extrabold text-sm block leading-none" style="color:${scoreColor}">${displayScore}</span>
+                        ${isMemberView ? `<span class="text-[9px] text-white/45 font-mono">avg ${book.avg.toFixed(2)}</span>` : ''}
+                      </div>
                       <span class="text-white/40 text-xs">${isExpanded ? '▲' : '▼'}</span>
                     </div>
                   </div>
@@ -1777,6 +1969,11 @@
       renderApp();
     }
 
+    function selectTop3Member(name) {
+      state.selectedTop3Member = name;
+      renderApp();
+    }
+
     function setHomeFieldTab(tab) {
       state.homeFieldTab = tab;
       renderApp();
@@ -1785,7 +1982,7 @@
     function copySummaryCard() {
       const summary = [
         '📚✨ 2026 BOOK CLUB WRAPPED (Bronte, Nina, Phouvana & Maja)',
-        '• 13 Books • 22 Meetings • 4,100 Pages (3.09★ club avg)',
+        '• 13 Books • 22 Meetings • 4,100 Pages (3.01★ club avg)',
         '• #1 Book: Flowers for Algernon (4.50★) | #2: Never Let Me Go (4.13★)',
         '• Top Curator: Bronte (3.33★ avg) | Taste Twins: Bronte & Maja (85% match)',
         '• Reading Ages: Nina 42 • Maja 35 • Bronte 27 • Phouvana 26',
@@ -1864,6 +2061,7 @@
         renderSlide1,
         renderSlide2,
         renderSlide3,
+        renderSlideMemberTop3,
         renderSlide4,
         renderSlide5,
         renderSlide6,
@@ -1871,6 +2069,7 @@
         renderSlide8ReadingAge,
         renderSlide9TasteTwins,
         renderSlide10Superlatives,
+        renderSlideGrowth2025,
         renderSlide11MoviesOverview,
         renderSlide12MoviesReel,
         renderSlide13HomeField,
