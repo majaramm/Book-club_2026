@@ -71,6 +71,14 @@
       z-index: 0;
       transition: background 0.8s ease;
       pointer-events: none;
+      transform: translateZ(0);
+      will-change: background;
+    }
+
+    #app-shell {
+      transform: translateZ(0);
+      -webkit-backdrop-filter: blur(24px);
+      backface-visibility: hidden;
     }
 
     /* Slide Transition */
@@ -161,6 +169,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 60;
+      display: none;
     }
   </style>
 </head>
@@ -680,6 +689,7 @@
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       if (!canvas) return;
+      canvas.style.display = 'block';
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -709,7 +719,10 @@
         });
         frame++;
         if (frame < 95) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+        }
       }
       requestAnimationFrame(draw);
     }
